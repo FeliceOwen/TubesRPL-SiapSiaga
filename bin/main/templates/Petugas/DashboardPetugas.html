@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id" xmlns="https://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard Petugas SiapSiaga</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            }
+
+            body {
+                background-color: #ffffff;
+                color: #333;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            header {
+                top: 0;
+                position: sticky;
+                z-index: 1000;
+                background-color: #626F47;
+                color: #F5ECD5;
+                padding: 16px 28px;
+                font-weight: bold;
+                font-size: 26px;
+            }
+
+            main {
+                flex: 1;
+                padding: 40px 40px 100px;
+                max-width: 1200px;
+                margin: 0 auto;
+                width: 100%;
+            }
+
+            section {
+                margin-bottom: 35px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+                color: #000;
+                font-weight: 700;
+            }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 20px;
+            }
+
+            .stat-card {
+                background-color: #F5ECD5;
+                border-radius: 12px;
+                padding: 25px 15px;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                height: 130px;
+            }
+
+            .stat-card .label {
+                font-size: 1.1rem;
+                color: #000;
+                font-weight: 500;
+                line-height: 1.2;
+            }
+
+            .stat-card .value {
+                font-size: 2.2rem;
+                font-weight: 800;
+                color: #000;
+            }
+
+            .announcement-card {
+                background-color: #F5ECD5;
+                border-radius: 12px;
+                padding: 24px;
+                display: flex;
+                gap: 24px;
+                position: relative;
+                align-items: flex-start;
+            }
+
+            .announcement-img {
+                width: 180px;
+                height: 180px;
+                border-radius: 12px;
+                object-fit: cover;
+            }
+
+            .announcement-content {
+                flex: 1;
+            }
+
+            .announcement-title {
+                font-size: 2rem;
+                color: #626F47;
+                font-weight: 700;
+                margin-bottom: 25px;
+            }
+
+            .announcement-meta {
+                color: #666;
+                font-size: 0.95rem;
+                line-height: 1.4;
+                margin-bottom: 25px;
+            }
+
+            .announcement-note {
+                font-size: 0.95rem;
+            }
+
+            .note-title {
+                font-weight: 700;
+                color: #333;
+                display: block;
+                margin-bottom: 2px;
+            }
+
+            .btn-edit {
+                position: absolute;
+                top: 24px;
+                right: 24px;
+                background-color: #626F47;
+                color: white;
+                border: none;
+                padding: 8px 24px;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                font-size: 0.95rem;
+                text-decoration: none;
+            }
+
+            .btn-edit:hover {
+                background-color: #4a5739;
+            }
+
+            nav.bottom-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                z-index: 100;
+                background-color: #F5ECD5;
+                border-top: 1px solid #e0d7c3;
+                padding: 15px 0;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+            }
+
+            .nav-icon {
+                width: 32px;
+                height: 32px;
+                object-fit: contain;
+            }
+
+            .nav-item:hover {
+                color: #3f4a30;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            SiapSiaga
+        </header>
+
+        <main>
+            <section>
+                <h2>Statistik Bencana</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Kebakaran</div>
+                        <div class="value" th:text="${statistik['Kebakaran Hutan']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Gunung<br>Meletus</div>
+                        <div class="value" th:text="${statistik['Gunung Meletus']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Gempa</div>
+                        <div class="value" th:text="${statistik['Gempa Bumi']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Keracunan<br>Makanan</div>
+                        <div class="value" th:text="${statistik['Keracunan MBG']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Banjir</div>
+                        <div class="value" th:text="${statistik['Banjir']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Tanah<br>Longsor</div>
+                        <div class="value" th:text="${statistik['Tanah Longsor']}">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Pengumuman</h2>
+
+                <div th:if="${#lists.isEmpty(daftarPengumuman)}" style="color: #666; font-style: italic;">
+                    Belum ada pengumuman yang diterbitkan.
+                </div>
+
+                <div class="announcement-card" th:each="p : ${daftarPengumuman}" style="margin-bottom: 20px;">
+                    <img th:if="${p.gambar != null}"
+                        th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(p.gambar)}"
+                        alt="Foto Bencana"
+                        class="announcement-img">
+                    <div th:if="${p.gambar == null}"
+                        class="announcement-img"
+                        style="background-color: #e0d7c3; display: flex; align-items: center; justify-content: center; color: #666; font-size: 0.9rem;">
+                        Tidak ada foto
+                    </div>
+
+                    <div class="announcement-content">
+                        <h3 class="announcement-title" th:text="${p.jenis}">Jenis Bencana</h3>
+                        <div class="announcement-meta">
+                            <p>Tanggal: <span th:text="${p.tanggal + ' ' + p.jam}"></span></p>
+                            <p>Lokasi: <span th:text="${p.lokasi}"></span></p>
+                            <p>Jenis Bencana: <span th:text="${p.jenis}"></span></p>
+                        </div>
+
+                        <div class="announcement-note">
+                            <span class="note-title">Catatan Petugas:</span>
+                            <span th:text="${p.catatan}"></span>
+                        </div>
+                    </div>
+                    <a th:href="@{/pengumuman/edit/{id}(id=${p.idPengumuman})}" class="btn-edit">Edit</a>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <a th:href="@{/petugas/dashboard}" href="#" class="nav-item">
+                <img src="../assets/dashboard-green.png" alt="Beranda" class="nav-icon">
+            </a>
+
+             <a th:href="@{/laporan-warga}" href="LaporanWarga.html" class="nav-item">
+                <img src="../assets/report-black.png" alt="Laporan" class="nav-icon">
+            </a>
+
+            <a th:href="@{/petugas/profil}" href="#" class="nav-item">
+                <img src="../assets/profile-black.png" alt="Profil" class="nav-icon">
+            </a>
+        </nav>
+    </body>
+</html>

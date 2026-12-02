@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Dashboard SiapSiaga</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/Warga/CSS_Admin/style.css}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header class="judul-aplikasi">SiapSiaga</header>
+        <main>
+            <!-- greetings di halaman dashboard -->
+            <div id="greetings">
+                <h1>Halo, <span th:text="${name}"></span></h1>
+                <span>Sudah siap lapor bencana?</span>
+            </div>
+            <div class="tambah-laporan">
+                <div id="teks-tambah">
+                    <h1>Tambah Laporan</h1>
+                    <span>Tekan tombol + untuk laporkan bencana</span>
+                </div>
+                <a th:href="@{/warga/instruksi/}">
+                    <img src="../assets/icon-tambah.png" value="tambah">
+                </a>
+            </div>
+            <div class="statistik-bencana">
+                <div id="teks-statistik">
+                    <h1>Statistik Bencana</h1>
+                    <span>Jumlah kejadian di tahun ini</span>
+                </div>
+                <div id="jumlah-kejadian">
+                    <table>
+                        <tbody>
+                            <tr th:each="data : ${daftarBencana}">
+                                <td style="width:100%" th:text="${data.namaBencana}">Bencana</td>
+                                <td th:text="${data.jumlahKejadian}">1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="pengumuman">
+                <div id="teks-pengumuman">
+                    <h1>Pengumuman</h1>
+                    <span>Gulir ke bawah untuk lihat seluruh pengumuman</span>
+                </div>
+                <div class="card" th:each="pengumuman : ${daftarPengumumanAktif}">
+                    <div class="teks-pengumuman">
+                        <h2 th:text="${pengumuman.jenis}">Jenis</h2>
+                        <span th:text="${pengumuman.lokasi}">Lokasi</span><br>
+                        <span th:text="${pengumuman.tanggal}">Tanggal</span><br>
+                        <span th:text="${pengumuman.jam}">Jam</span><br>
+                        <span id="catatan" th:text="${pengumuman.catatan}">Catatan</span><br>
+                        <a id="detail-pengumuman" th:href="@{/warga/detailpengumuman/{idLaporan}/{idPengumuman}(idLaporan=${pengumuman.idLaporan}, idPengumuman=${pengumuman.idPengumuman})}">Lihat Detail</a>
+                    </div>
+                   <img class="gambar-pengumuman" th:src="@{${pengumuman.gambar}!=null} ? @{${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
+            </div>
+        </main>
+         <nav>
+            <a th:href="@{/warga/}">
+                <img th:src=@{/assets/dashboard-green.png} value="dashboard">
+            </a>
+            <a th:href="@{/warga/laporansaya/}">
+                <img th:src=@{/assets/report-black.png} value="laporan">
+            </a>
+            <a th:href="@{/profil}">
+                <img th:src=@{/assets/profile-black.png} value="profil">
+            </a>
+        </nav>
+    </body>
+</html>
+
