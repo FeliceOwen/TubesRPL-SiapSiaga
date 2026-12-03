@@ -105,7 +105,10 @@ public class WargaController {
         return "Warga/index";
     }
     
+<<<<<<< HEAD
     
+=======
+>>>>>>> 67a157ee8401597e1071659d2fd22c365d3ebbd3
     @GetMapping("detailpengumuman/{idLaporan}/{idPengumuman}")
     public String detailBencana(@PathVariable("idPengumuman") String idPengumuman, 
                                 @PathVariable("idLaporan") String idLaporan,
