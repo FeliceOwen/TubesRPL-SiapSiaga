@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Detail Pengumuman</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+            header {
+                display: flex;
+                margin: 30px;
+                a {
+                    margin-top: 5px;
+                }
+                h1 {
+                    margin: 0;
+                    margin-left: 10px;
+                    font-weight: bold;
+                    font-size: 25px;
+                }
+            }
+            body {
+                font-family: 'Inter', sans-serif;
+                margin : 0;
+            }
+            main {
+                h1 {
+                    margin-left: 20px;
+                    color: #626F47;
+                }
+              #detail-pengumuman {
+                background-color:#F5ECD5;
+                padding: 10px;
+                padding-top:2px;
+                border-radius: 10px;
+                margin: 20px;
+                h3 {
+                    color:#5D5D5D;
+                }
+                h2 {
+                    margin-bottom: 0;
+                }
+                #lokasi-pengumuman {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 30px;
+                    #nama-lokasi {
+                        margin-top: 15px;
+                        display: flex;
+                        flex-direction: column;
+                        span {
+                            margin-bottom: 25px;
+                        }
+                    }
+
+                }
+                #waktu-pengumuman {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 30px;
+                    #isi-waktu {
+                        margin-top: 20px;
+                        display: flex;
+                        flex-direction: column;
+                        span {
+                            margin-bottom: 25px;
+                        }
+                    }
+
+                }
+              }
+            }
+
+            .log {
+               margin: 20px; 
+               .card-log {
+                    background-color: #626F47;
+                    color: white;
+                    padding: 10px;
+                    border-radius: 10px;
+                    display: flex;
+                    flex-direction: row;
+                    margin-bottom: 15px;
+                    #isi-log {
+                        margin-top: 20px;
+                        margin-left: 50px;
+                        display: flex;
+                        flex-direction: column;
+                        span {
+                            margin-bottom: 25px;
+                        }
+                    }
+               }
+            }
+            
+        </style>
+    </head>
+    <body>
+        <header>
+            <a th:href="@{/warga/}">
+                <img th:src=@{/assets/back-black.png} value="back">
+            </a>
+            <h1>Detail Pengumuman</h1>
+        </header>
+        <main>
+            <h1 th:text="${pengumuman.bencana}">Bencana</h1>
+            <div id="detail-pengumuman">
+                <h2>Lokasi Terdampak</h2>
+                <div id="lokasi-pengumuman">
+                    <div id="tipe-lokasi">
+                        <h3>Provinsi</h3>
+                        <h3>Kota / Kabupaten</h3>
+                        <h3>Detail Lokasi</h3>
+                    </div>
+                    <div id="nama-lokasi">
+                        <span th:text="${pengumuman.provinsi}"></span>
+                        <span th:text="${pengumuman.kota_kab}"></span>
+                        <span th:text="${pengumuman.lokasi}"></span>
+                    </div>
+                </div>
+
+                <h2>Waktu Kejadian Pertama</h2>
+                <div id="waktu-pengumuman">
+                    <div id="tipe-waktu">
+                        <h3>Tanggal</h3>
+                        <h3>Jam</h3>
+                    </div>
+                    <div id="isi-waktu">
+                        <span th:text="${pengumuman.tanggal}"></span>
+                        <span th:text="${pengumuman.jam}"></span>
+                    </div>
+                </div>
+                <h2>Foto Kejadian</h2>
+                <div id="gambar-pengumuman">
+                    <img th:src="@{${pengumuman.foto}}" alt="gambar-pengumuman">
+                </div>
+                <h2>Catatan Petugas</h2>
+                <div id="catatan-pengumuman">
+                    <span th:text="${pengumuman.catatan}"></span>
+                </div>
+                <div>
+            </div>
+        </main>
+
+        <div class="log">
+            <h2>Log Penanganan</h2>
+            <div class="card" th:each="log : ${penanganan}">
+                <div class="card-log">
+                    <div id="teks-log">
+                        <h3>Jumlah Personel</h3>
+                        <h3>Tanggal</h3>
+                        <h3>Aktivitas</h3>
+                        <h3>Foto Penanganan</h3>
+                        <img th:src="@{${log.foto_penanganan}}" alt="gambar-log">
+                    </div>
+                    <div id="isi-log">
+                        <span th:text="${log.jumlah_personel}"></span>
+                        <span th:text="${log.tanggal_penanganan}"></span>
+                        <span th:text="${log.aktivitas}"></span>
+                    </div>
+                    <div
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+
