@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Dashboard SiapSiaga</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/Warga/CSS_Admin/style.css}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+            h1 {
+                display: inline;
+                margin-right: 20px;
+            }
+            .card-laporan {
+                h3, p {
+                    margin: 0;
+                }
+                background-color: #F5ECD5;
+                border-radius: 10px;
+                padding: 10px;
+                margin-top : 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                font-size: 10px;
+                #header-laporan {
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                    #status-laporan[data-status="Terverifikasi"] {color: green;}
+                    #status-laporan[data-status="Menunggu Verifikasi"] {color: orange;}
+                    #status-laporan[data-status="Tidak Terverifikasi"] {color: red;}
+
+                    p:nth-child(1) {
+                        margin: 0;
+                        color: #626F47;
+                        font-weight: bold;
+                        font-size: 25px;
+                    }
+                }
+                span#header-laporan ~ span {
+                    display: flex;
+                    align-items: center;
+                    h3 {
+                        margin: 0;
+                        width: 40px;
+                        margin-right: 50px;
+                    }
+                }
+                img {
+                    width: 150px;
+                }
+                .log-pembaruan {
+                    display: flex;
+                    align-items: center;
+                    p:nth-child(1) {
+                        width: 100px;
+                        margin: 0;
+                    }
+                }
+                div#action-laporan {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                    margin-top: 10px;
+                    gap: 10px;
+                    a.delete-btn {
+                        background: none;
+                        border: none;
+                        img {
+                            width: 40px;
+                        }
+                    }
+                    a#perbarui-laporan {
+                        font-weight: bold;
+                        background-color: #626F47;
+                        color : white;
+                        border-radius: 10px;
+                        padding: 10px;
+                        text-decoration: none;
+                        text-align: center;
+                        margin: 0;
+                        width: 200px;
+                        height: 20px;
+                        font-size: 15px;
+                    }
+                    .disabled-btn {
+                        pointer-events: none;
+                        filter: grayscale(100%);
+                        cursor: not-allowed;
+                    }
+                }
+                
+            }
+            
+            
+            nav {
+                background-color: #F5ECD5;
+                display: flex;
+                justify-content: space-evenly;
+                position: fixed;
+                align-items: center;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 10px;
+                box-sizing: border-box;
+                height: 60px;
+            }
+
+            #grey-filter {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 10;
+            }
+
+            #konfirmasi-hapus {
+                display: flex;
+                background-color: white;
+                position: fixed;
+                top: 40%;
+                margin: 10px;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                border-radius: 20px;
+                gap: 0;
+                padding: 10px;
+                z-index: 20;
+                h2 {
+                    margin: 0;
+                }
+                p {
+                    margin: 0;
+                }
+                #action-konfirmasi {
+                    margin-top: 30px;
+                    margin-bottom: 20px;
+                    a {
+                        border-radius: 20px;
+                        padding: 10px;
+                        margin: 10px;
+                        color: white;
+                        font-weight: bold;
+                    }
+                    a:nth-child(1) {
+                        background-color: gray;
+                    }
+                    a:nth-child(2) {
+                        background-color: red;
+                    }
+                }
+            }
+
+            .hidden {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="grey-filter" class="hidden"></div>
+        <div id="page">
+            <header class="judul-aplikasi">SiapSiaga</header>
+            <main>
+                <h1>Laporan Saya</h1>
+                <select id="filter-status">
+                    <option value="">Filter Status</option>
+                    <option th:each="status : ${statusList}" th:text="${status.status_verifikasi}" th:value="${status.id_status}"></option>
+                </select>
+
+                <div class="card" th:each="laporan : ${laporanList}" th:data-id-status="${laporan.idStatus}">
+                    <div class="card-laporan">
+                        <span id="header-laporan">
+                            <p id="jenis-laporan" th:text="${laporan.bencana}">Bencana</p>
+                            <p id="status-laporan" th:data-status="${laporan.status}" th:text="${laporan.status}">Status</p>
+                        </span>
+                        
+                        <span id="lokasi">
+                            <h3>Lokasi</h3>
+                            <p th:text="${laporan.lokasi}">lokasi</p>
+                        </span>
+                        <span id="tanggal">
+                            <h3>Tanggal</h3>
+                            <p th:text="${laporan.tanggal}">tanggal</p>
+                        </span>
+                        <span id="jam">
+                            <h3>Jam</h3>
+                            <p th:text="${laporan.jam}">jam</p>
+                        </span>
+                        <span id="catatan">
+                            <h3>Catatan</h3>
+                            <p th:text="${laporan.catatan}">catatan</p>
+                        </span>
+                       <div id="pembaruan" 
+                                th:if="${pembaruanMapByLaporan != null and not #lists.isEmpty(pembaruanMapByLaporan[laporan.id?.trim()])}">
+                            <h3>Pembaruan</h3>
+                            <ul>
+                                <li th:each="pembaruan : ${pembaruanMapByLaporan[laporan.id?.trim()]}">
+                                    <p th:text="|${pembaruan.tanggal_update} ${pembaruan.jam_update}|"></p>
+                                    <p th:text="${pembaruan.detail_update}"></p>
+                                </li>
+                            </ul>    
+                        </div>
+                        <div id="foto-kejadian">
+                            <h3>Foto Kejadian</h3>
+                            <img th:src="@{${laporan.gambar}}" alt="gambar-laporan">
+                        </div>
+                        <div id="action-laporan">
+                            <a id="perbarui-laporan" th:href="@{/warga/perbarui/{id}(id=${laporan.id})}">Perbarui Laporan</a> 
+                            <a class="delete-btn" 
+                               th:data-id="${laporan.id}" 
+                               th:classappend="${laporan.status == 'Terverifikasi'} ? 'disabled-btn' : ''">
+                                <img th:src=@{/assets/delete-red.png} alt="delete-btn">
+                            </a>
+                        </div>
+                        
+                    </div>
+                    <div  class="hidden" id="konfirmasi-hapus">
+                        <h2>Konfirmasi Hapus</h2>
+                        <p>Yakin ingin menghapus laporan berikut?</p>
+                        <p>Data yang dihapus tidak dapat dikembalikan.</p>
+
+                        <span id="action-konfirmasi">
+                            <a>Batalkan</a>
+                            <a th:href="@{/warga/hapuslaporan/{id}(id=${laporan.id})}">Hapus</a>
+                        </span>
+                    </div>
+                </div>
+            </main>
+            
+            <nav>
+                <a th:href="@{/warga/}">
+                    <img th:src=@{/assets/home-black.png} value="dashboard">
+                </a>
+                <a th:href="@{/warga/laporansaya/}">
+                    <img th:src=@{/assets/report-green.png} value="laporan">
+                </a>
+                <a th:href="@{/profil}">
+                    <img th:src=@{/assets/profile-black.png} value="profil">
+                </a>
+            </nav>
+        </div>
+    </body>
+        
+        
+
+        <script >
+            const trash_icon = document.querySelectorAll(".delete-btn");
+            const grey = document.querySelector("#grey-filter");
+            const konfirmasi = document.querySelector("#konfirmasi-hapus");
+            trash_icon.forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    if (grey) grey.classList.remove("hidden");
+                    if (konfirmasi) konfirmasi.classList.remove("hidden");
+                    action_konfirmasi();
+                });
+            });
+
+            function action_konfirmasi() {
+                const action_konfirmasi = document.querySelector("#action-konfirmasi");
+                const button_batalkan = action_konfirmasi.querySelector("a:nth-child(1)");
+                const button_hapus = action_konfirmasi.querySelector("a:nth-child(2)");
+
+                button_batalkan.addEventListener("click", function() {
+                    grey.classList.add("hidden");
+                    konfirmasi.classList.add("hidden");
+                });
+            }
+
+            const selectFilter = document.querySelector("select#filter-status");
+            const cardLaporan = document.querySelectorAll(".card");
+
+            selectFilter.addEventListener("change", function() {
+                const chosenStatusId = selectFilter.value;
+                cardLaporan.forEach((card)=> {
+                    const cardStatus = card.dataset.idStatus;
+                    if (chosenStatusId=="" || cardStatus==chosenStatusId) {
+                        card.classList.remove("hidden");
+                    } else {
+                        card.classList.add("hidden");
+                    }
+                });
+
+            });
+
+        </script>
+    </body>
+</html>
+
