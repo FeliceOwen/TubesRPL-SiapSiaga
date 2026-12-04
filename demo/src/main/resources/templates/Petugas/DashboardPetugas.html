@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id" xmlns="https://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard Petugas SiapSiaga</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/Petugas/style.css}">
+
+    </head>
+    <body>
+        <header>
+            SiapSiaga
+        </header>
+
+        <main>
+            <section>
+                <h2>Statistik Bencana</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Kebakaran</div>
+                        <div class="value" th:text="${statistik['Kebakaran Hutan']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Gunung<br>Meletus</div>
+                        <div class="value" th:text="${statistik['Gunung Meletus']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Gempa</div>
+                        <div class="value" th:text="${statistik['Gempa Bumi']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Keracunan<br>Makanan</div>
+                        <div class="value" th:text="${statistik['Keracunan MBG']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Banjir</div>
+                        <div class="value" th:text="${statistik['Banjir']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Tanah<br>Longsor</div>
+                        <div class="value" th:text="${statistik['Tanah Longsor']}">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Pengumuman</h2>
+
+                <div th:if="${#lists.isEmpty(daftarPengumuman)}" style="color: #666; font-style: italic;">
+                    Belum ada pengumuman yang diterbitkan.
+                </div>
+
+                <div class="announcement-card" th:each="p : ${daftarPengumuman}" style="margin-bottom: 20px;">
+                    <img th:if="${p.gambar != null}"
+                        th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(p.gambar)}"
+                        alt="Foto Bencana"
+                        class="announcement-img">
+                    <div th:if="${p.gambar == null}"
+                        class="announcement-img"
+                        style="background-color: #e0d7c3; display: flex; align-items: center; justify-content: center; color: #666; font-size: 0.9rem;">
+                        Tidak ada foto
+                    </div>
+
+                    <div class="announcement-content">
+                        <h3 class="announcement-title" th:text="${p.jenis}">Jenis Bencana</h3>
+                        <div class="announcement-meta">
+                            <p>Tanggal: <span th:text="${p.tanggal + ' ' + p.jam}"></span></p>
+                            <p>Lokasi: <span th:text="${p.lokasi}"></span></p>
+                            <p>Jenis Bencana: <span th:text="${p.jenis}"></span></p>
+                        </div>
+
+                        <div class="announcement-note">
+                            <span class="note-title">Catatan Petugas:</span>
+                            <span th:text="${p.catatan}"></span>
+                        </div>
+                    </div>
+                    <a th:href="@{/pengumuman/edit/{id}(id=${p.idPengumuman})}" class="btn-edit">Edit</a>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <a th:href="@{/petugas/dashboard}" href="#" class="nav-item">
+                <img src="../assets/dashboard-green.png" alt="Beranda" class="nav-icon">
+            </a>
+
+             <a th:href="@{/laporan-warga}" href="LaporanWarga.html" class="nav-item">
+                <img src="../assets/report-black.png" alt="Laporan" class="nav-icon">
+            </a>
+
+            <a th:href="@{/petugas/profil}" href="#" class="nav-item">
+                <img src="../assets/profile-black.png" alt="Profil" class="nav-icon">
+            </a>
+        </nav>
+    </body>
+</html>
