@@ -47,13 +47,9 @@
                     <div class="form-group top-aligned">
                         <label>Foto Kejadian</label>
                         <div class="image-preview-container">
-                            <img th:if="${laporan != null and laporan.foto != null and !laporan.foto.isEmpty()}" 
-                                 th:src="@{${laporan.foto}}" 
-                                 alt="Foto Bencana" 
-                                 class="image-preview">
-                            <div th:if="${laporan == null or laporan.foto == null or laporan.foto.isEmpty()}" class="image-placeholder-box">
-                                Tidak ada foto
-                            </div>
+                            <img class="image-preview"
+                                 th:src="${laporan != null and laporan.id_bencana != null} ? @{/assets/{file}(file=${#strings.toLowerCase(laporan.id_bencana.nama_bencana).replace(' ', '_') + '.jpg'})} : @{/assets/gunung_meletus.jpg}"
+                                 alt="gambar-pengumuman"/>
                         </div>
                     </div>
 
