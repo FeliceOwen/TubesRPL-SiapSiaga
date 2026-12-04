@@ -54,15 +54,9 @@
                 </div>
 
                 <div class="announcement-card" th:each="p : ${daftarPengumuman}" style="margin-bottom: 20px;">
-                    <img th:if="${p.gambar != null}"
-                        th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(p.gambar)}"
-                        alt="Foto Bencana"
-                        class="announcement-img">
-                    <div th:if="${p.gambar == null}"
-                        class="announcement-img"
-                        style="background-color: #e0d7c3; display: flex; align-items: center; justify-content: center; color: #666; font-size: 0.9rem;">
-                        Tidak ada foto
-                    </div>
+                    <img class="announcement-img" 
+                         th:src="${p.gambar != null} ? @{'/assets/' + ${p.gambar}} : @{/assets/gunung_meletus.jpg}" 
+                         alt="gambar-pengumuman"/>
 
                     <div class="announcement-content">
                         <h3 class="announcement-title" th:text="${p.jenis}">Jenis Bencana</h3>
