@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Profil Admin | SiapSiaga</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/profilAdmin.css}">
+  
+    </head>
+    <body>
+        <header>
+            <h1>SiapSiaga</h1>
+        </header>
+
+        <main>
+            <img class="avatar" src="../assets/profile-black.png" th:src="@{/assets/profile-black.png}" alt="Profil">
+            <h2 id="role" th:text="${role}">Admin</h2>
+            <div id="biodata">
+                <div>
+                    <label>NIK</label>
+                    <p th:text="${nik}">NIK Admin</p>
+                </div>
+                <div>
+                    <label>Nama</label>
+                    <p th:text="${nama}">Nama Admin</p>
+                </div>
+            </div>
+            <a id="logout" href="#" th:href="@{/logout}">Logout</a>
+        </main>
+
+        <nav class="bottom-nav">
+            <a th:href="@{/admin/dashboard}" class="nav-item">
+                <img src="../assets/home-black.png" th:src="@{/assets/home-black.png}" alt="Beranda" class="nav-icon">
+            </a>
+
+            <a th:href="@{/admin/laporan-warga}" class="nav-item">
+                <img src="../assets/report-black.png" th:src="@{/assets/report-black.png}" alt="Laporan" class="nav-icon">
+            </a>
+
+            <a th:href="@{/admin/import-data}" class="nav-item">
+                <img src="../assets/importData-black.png" th:src="@{/assets/importData-black.png}" alt="Import" class="nav-icon">
+            </a>
+
+            <a th:href="@{/admin/profil}" class="nav-item">
+                <img src="../assets/profile-green.png" th:src="@{/assets/profile-green.png}" alt="Profil" class="nav-icon">
+            </a>
+        </nav>
+    </body>
+</html>
