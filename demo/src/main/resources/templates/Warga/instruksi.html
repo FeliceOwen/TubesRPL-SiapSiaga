@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Instruksi Buat Laporan</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/Warga/style.css}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header class="with-back">
+            <a th:href="@{/warga/}">
+                <img th:src=@{/assets/back-black.png} value="back">
+            </a>
+            <h1>Sudah Siap untuk Lapor Bencana?</h1>
+        </header>
+        <main class="with-button">
+            <div id="jenis-laporan">
+                <h1>Jenis Laporan</h1>
+                <p>Laporkan hanya kejadian bencana yang benar-benar terjadi, dapat dicek langsung di tempat kejadian, dan memerlukan bantuan penanganan</p>
+            </div>
+
+            <div id="lokasi">
+                <h1>Lokasi</h1>
+                <p>Laporkan lokasi bencana dengan detail mulai dari Provinsi, Kabupaten, Kota, Kecamatan hingga Kelurahan. Lokasi harus lengkap agar penanganan bisa dilakukan dengan cepat</p>
+            </div>
+        </main>
+        <footer class="action-button">
+            <a th:href="@{/warga/tambah/}">Lapor Sekarang</a>
+        </footer>
+    </body>
+</html>
