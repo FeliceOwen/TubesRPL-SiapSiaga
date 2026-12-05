@@ -40,6 +40,11 @@
                             <h3>Lokasi</h3>
                             <p th:text="${laporan.lokasi}">lokasi</p>
                         </span>
+                        <span id="sekolah"
+                            th:if="${laporan['sekolah'] != null}">
+                            <h3>Sekolah</h3>
+                            <p th:text="${laporan['sekolah']}">sekolah</p>
+                        </span>
                         <span id="tanggal">
                             <h3>Tanggal</h3>
                             <p th:text="${laporan.tanggal}">tanggal</p>
@@ -70,20 +75,21 @@
                             <a id="perbarui-laporan" th:href="@{/warga/perbarui/{id}(id=${laporan.id})}"
                                 th:classappend="${laporan.status == 'Menunggu Verifikasi' || laporan.status == 'Terverifikasi / On progress'} ? '' : 'disabled-btn'">Perbarui Laporan</a> 
                             <a th:data-id="${laporan.id}" 
+                               th:data-url="@{/warga/hapuslaporan/{id}(id=${laporan.id})}"
                                th:classappend="${laporan.status == 'Menunggu Verifikasi'} ? 'delete-btn' : 'disabled-btn'">
                                 <img th:src=@{/assets/delete-red.png} alt="delete-btn">
                             </a>
                         </div>
-                         <div  class="hidden" id="konfirmasi-hapus">
-                            <h2>Konfirmasi Hapus</h2>
-                            <p>Yakin ingin menghapus laporan berikut?</p>
-                            <p>Data yang dihapus tidak dapat dikembalikan.</p>
+                    </div>
+                    <div  class="hidden" id="konfirmasi-hapus">
+                        <h2>Konfirmasi Hapus</h2>
+                        <p>Yakin ingin menghapus laporan berikut?</p>
+                        <p>Data yang dihapus tidak dapat dikembalikan.</p>
 
-                            <span id="action-konfirmasi">
-                                <a>Batalkan</a>
-                                <a th:href="@{/warga/hapuslaporan/{id}(id=${laporan.id})}">Hapus</a>
-                            </span>
-                        </div>
+                        <span id="action-konfirmasi">
+                            <a>Batalkan</a>
+                            <a id="btn-konfirmasi-hapus">Hapus</a>
+                        </span>
                     </div>
                 </div>
             </main>
@@ -110,6 +116,9 @@
             const konfirmasi = document.querySelector("#konfirmasi-hapus");
             trash_icon.forEach((btn) => {
                 btn.addEventListener("click", function () {
+                    const konfirmasi_hapus = document.querySelector("#btn-konfirmasi-hapus");
+                    const laporanId = this.getAttribute("data-url")
+                    konfirmasi_hapus.setAttribute("href", laporanId);
                     if (grey) grey.classList.remove("hidden");
                     if (konfirmasi) konfirmasi.classList.remove("hidden");
                     action_konfirmasi();
