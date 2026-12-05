@@ -24,7 +24,7 @@ public interface PengumumanRepository extends JpaRepository<Pengumuman, String> 
                 laporan.id_laporan AS idLaporan
             FROM 
                 pengumuman
-           JOIN 
+            JOIN 
                 laporan_bencana AS laporan ON pengumuman.id_laporan = laporan.id_laporan
             JOIN
                 kelurahan ON kelurahan.id_kel = laporan.id_kel
@@ -38,6 +38,7 @@ public interface PengumumanRepository extends JpaRepository<Pengumuman, String> 
                 bencana ON bencana.id_bencana = laporan.id_bencana   
             WHERE
                 pengumuman.id_pengumuman = :id_pengumuman
+                AND laporan.status_hapus = 0
             """, nativeQuery=true)
         RekapDetailPengumuman findDetailPengumuman(@Param("id_pengumuman") String id_pengumuman);
 
@@ -66,8 +67,8 @@ public interface PengumumanRepository extends JpaRepository<Pengumuman, String> 
             JOIN 
                 bencana ON bencana.id_bencana = laporan.id_bencana   
             WHERE
-                laporan.id_status = 'ST2'     
+                laporan.id_status = 'ST2'
+                AND laporan.status_hapus = 0
             """, nativeQuery=true)
         List<RekapPengumuman> pengumumanAktif();
 }
-
