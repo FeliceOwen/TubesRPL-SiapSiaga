@@ -49,13 +49,9 @@
                     <div class="form-group top-aligned">
                         <label>Foto Kejadian</label>
                         <div class="image-preview-container">
-                            <img th:if="${laporan?.foto != null}" 
-                                 th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}" 
-                                 alt="Foto Bencana" 
-                                 class="image-preview">
-                            <div th:if="${laporan?.foto == null}" class="image-placeholder-box">
-                                Tidak ada foto
-                            </div>
+                            <img class="image-preview"
+                                 th:src="${laporan != null and laporan.foto != null and !laporan.foto.isEmpty()} ? @{${laporan.foto}} : @{'/assets/' + ${gambarBencana}}"
+                                 alt="gambar-pengumuman"/>
                         </div>
                     </div>
 
