@@ -75,13 +75,13 @@ public class AuthController {
 			passwordDb = admin.getPassword();
 		} else {
 			Petugas petugas = petugasRepository.findById(nik).orElse(null);
-			if (petugas != null) {
+			if (petugas != null && !petugas.isStatusHapus()) {
 				role = ROLE_PETUGAS;
 				nama = petugas.getNama_lengkap();
 				passwordDb = petugas.getPassword();
 			} else {
 				Warga warga = wargaRepository.findById(nik).orElse(null);
-				if (warga != null) {
+				if (warga != null && !warga.isStatusHapus()) {
 					role = ROLE_WARGA;
 					nama = warga.getNama_lengkap();
 					passwordDb = warga.getPassword();
