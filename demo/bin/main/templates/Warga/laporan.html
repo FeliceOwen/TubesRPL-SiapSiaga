@@ -26,8 +26,11 @@
                     <option th:each="status : ${statusList}" th:text="${status.status_verifikasi}" th:value="${status.id_status}"></option>
                 </select>
 
-                <div class="card" th:each="laporan : ${laporanList}" th:data-id-status="${laporan.idStatus}">
-                    <div class="card-laporan">
+                <div class="card">
+                    <p class="empty" th:if="${laporanList == null or #lists.isEmpty(laporanList)}">
+                        Belum ada laporan yang Anda buat.
+                    </p>
+                    <div class="card-laporan" th:each="laporan : ${laporanList}" th:data-id-status="${laporan.idStatus}">
                         <span id="header-laporan">
                             <p id="jenis-laporan" th:text="${laporan.bencana}">Bencana</p>
                             <p id="status-laporan" th:data-status="${laporan.status}" th:text="${laporan.status}">Status</p>
@@ -65,22 +68,21 @@
                         </div>
                         <div id="action-laporan">
                             <a id="perbarui-laporan" th:href="@{/warga/perbarui/{id}(id=${laporan.id})}">Perbarui Laporan</a> 
-                            <a class="delete-btn" 
-                               th:data-id="${laporan.id}" 
-                               th:classappend="${laporan.status == 'Terverifikasi'} ? 'disabled-btn' : ''">
+                            <a th:data-id="${laporan.id}" 
+                               th:classappend="${laporan.status == 'Menunggu Verifikasi'} ? 'delete-btn' : 'disabled-btn'">
                                 <img th:src=@{/assets/delete-red.png} alt="delete-btn">
                             </a>
                         </div>
-                    </div>
-                    <div  class="hidden" id="konfirmasi-hapus">
-                        <h2>Konfirmasi Hapus</h2>
-                        <p>Yakin ingin menghapus laporan berikut?</p>
-                        <p>Data yang dihapus tidak dapat dikembalikan.</p>
+                         <div  class="hidden" id="konfirmasi-hapus">
+                            <h2>Konfirmasi Hapus</h2>
+                            <p>Yakin ingin menghapus laporan berikut?</p>
+                            <p>Data yang dihapus tidak dapat dikembalikan.</p>
 
-                        <span id="action-konfirmasi">
-                            <a>Batalkan</a>
-                            <a th:href="@{/warga/hapuslaporan/{id}(id=${laporan.id})}">Hapus</a>
-                        </span>
+                            <span id="action-konfirmasi">
+                                <a>Batalkan</a>
+                                <a th:href="@{/warga/hapuslaporan/{id}(id=${laporan.id})}">Hapus</a>
+                            </span>
+                        </div>
                     </div>
                 </div>
             </main>
