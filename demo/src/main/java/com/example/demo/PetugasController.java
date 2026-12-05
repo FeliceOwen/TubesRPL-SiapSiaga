@@ -47,7 +47,6 @@ public class PetugasController {
     public String laporanWarga(Model model) {
         List<LaporanBencana> daftarLaporan = laporanRepo.findAll();
 
-        // Urutan prioritas status: semakin kecil angka = semakin di atas
         java.util.Map<String, Integer> prioritasStatus = java.util.Map.of(
                 "ST1", 1, // Menunggu Verifikasi
                 "ST2", 2, // Sedang Diproses / Ditangani
@@ -91,7 +90,7 @@ public class PetugasController {
         return "Petugas/DetailBencana";
     }
 
-    // 3. Update Status Verifikasi Laporan
+    // 3. Update Status Verifikasi Laporan -> StatusLaporanBerhasil.html
     @PostMapping("/laporan/update-status/{id}")
     public String updateStatusLaporan(@PathVariable("id") String id,
             @RequestParam("status") String idStatusBaru,
@@ -99,7 +98,6 @@ public class PetugasController {
         LaporanBencana laporan = laporanRepo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("ID Laporan tidak ditemukan: " + id));
 
-        // Langsung cari berdasarkan ID status (ST1, ST2, ST3, ST4)
         StatusLaporan statusEntity = statusRepo.findById(idStatusBaru)
                 .orElseThrow(() -> new IllegalArgumentException("Status tidak ditemukan: " + idStatusBaru));
 
@@ -107,19 +105,12 @@ public class PetugasController {
         laporanRepo.save(laporan);
 
         redirectAttributes.addFlashAttribute("judul", "Status Laporan Berhasil Diperbarui");
+        redirectAttributes.addFlashAttribute("idLaporan", id);
+        redirectAttributes.addFlashAttribute("templateBerhasil", "Petugas/StatusLaporanBerhasil");
         return "redirect:/petugas/berhasil";
     }
 
-    // Halaman berhasil setelah membuat/mengedit pengumuman atau memperbarui status
-    @GetMapping("/petugas/berhasil")
-    public String halamanBerhasil(Model model) {
-        if (!model.containsAttribute("judul")) {
-            return "redirect:/petugas/dashboard";
-        }
-        return "Petugas/Berhasil";
-    }
-
-    // 4. Form & Simpan Log Penanganan
+    // 4. Form & Simpan Log Penanganan -> PenangananBerhasil.html
     @GetMapping("/penanganan/tambah/{id}")
     public String formLogPenanganan(@PathVariable("id") String id, Model model) {
         LaporanBencana laporan = laporanRepo.findById(id)
@@ -160,11 +151,13 @@ public class PetugasController {
 
         logRepo.save(log);
 
-        redirectAttributes.addFlashAttribute("pesanSukses", "Log penanganan berhasil ditambahkan!");
-        return "redirect:/laporan/detail/" + id;
+        redirectAttributes.addFlashAttribute("judul", "Log Penanganan Berhasil Ditambahkan");
+        redirectAttributes.addFlashAttribute("idLaporan", id);
+        redirectAttributes.addFlashAttribute("templateBerhasil", "Petugas/PenangananBerhasil");
+        return "redirect:/petugas/berhasil";
     }
 
-    // 5. Form Tambah Pengumuman (/pengumuman/tambah/{id})
+    // 5. Form & Simpan Pengumuman Baru -> PengumumanBerhasil.html
     @GetMapping("/pengumuman/tambah/{id}")
     public String formTambahPengumuman(@PathVariable("id") String id, Model model) {
         LaporanBencana laporan = laporanRepo.findById(id)
@@ -174,7 +167,6 @@ public class PetugasController {
         return "Petugas/TambahPengumuman";
     }
 
-    // Simpan Pengumuman Baru (/pengumuman/simpan)
     @PostMapping("/pengumuman/simpan")
     public String simpanPengumuman(@RequestParam("idLaporan") String idLaporan,
             @RequestParam("detailLokasi") String detailLokasi,
@@ -196,11 +188,14 @@ public class PetugasController {
         pengumuman.setIsi_pengumuman(catatanPetugas);
 
         pengumumanRepo.save(pengumuman);
+
         redirectAttributes.addFlashAttribute("judul", "Pengumuman Berhasil Dibuat");
+        redirectAttributes.addFlashAttribute("idLaporan", idLaporan);
+        redirectAttributes.addFlashAttribute("templateBerhasil", "Petugas/PengumumanBerhasil");
         return "redirect:/petugas/berhasil";
     }
 
-    // Form Edit Pengumuman (/pengumuman/edit/{id})
+    // 6. Form & Update Edit Pengumuman -> EditPengumumanBerhasil.html
     @GetMapping("/pengumuman/edit/{id}")
     public String formEditPengumuman(@PathVariable("id") String id, Model model) {
         Pengumuman pengumuman = pengumumanRepo.findById(id)
@@ -226,7 +221,6 @@ public class PetugasController {
         return "Petugas/EditPengumuman";
     }
 
-    // Update Pengumuman (/pengumuman/update/{id})
     @PostMapping("/pengumuman/update/{id}")
     public String updatePengumuman(@PathVariable("id") String id,
             @RequestParam("detailLokasi") String detailLokasi,
@@ -239,15 +233,26 @@ public class PetugasController {
         pengumuman.setIsi_pengumuman(catatanPetugas);
         pengumumanRepo.save(pengumuman);
 
-        // Sinkronkan juga ke catatan laporan agar langsung tampil di kartu dashboard
         LaporanBencana laporan = pengumuman.getId_laporan();
         if (laporan != null) {
             laporan.setCatatan(catatanPetugas);
             laporanRepo.save(laporan);
+            redirectAttributes.addFlashAttribute("idLaporan", laporan.getId_laporan());
         }
 
         redirectAttributes.addFlashAttribute("judul", "Pengumuman Berhasil Diedit");
+        redirectAttributes.addFlashAttribute("templateBerhasil", "Petugas/EditPengumumanBerhasil");
         return "redirect:/petugas/berhasil";
+    }
+
+    // 7. Satu pintu /petugas/berhasil yang merender masing-masing file HTML berhasil
+    @GetMapping("/petugas/berhasil")
+    public String halamanBerhasil(Model model) {
+        Object template = model.asMap().get("templateBerhasil");
+        if (template == null) {
+            return "redirect:/petugas/dashboard";
+        }
+        return template.toString();
     }
 
     // Menampilkan foto log penanganan dari folder images/
