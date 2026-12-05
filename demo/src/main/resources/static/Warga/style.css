@@ -142,58 +142,106 @@ h1 {
 
 /* for laporan.html */
 .card-laporan {
+    background-color: #F5ECD5;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+
     h3, p {
         margin: 0;
     }
-    background-color: #F5ECD5;
-    border-radius: 10px;
-    padding: 10px;
-    margin-top : 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 10px;
+
     #header-laporan {
-        margin: 0;
         display: flex;
-        flex-direction: column;
-        #status-laporan[data-status="Terverifikasi"] {color: green;}
-        #status-laporan[data-status="Menunggu Verifikasi"] {color: orange;}
-        #status-laporan[data-status="Tidak Terverifikasi"] {color: red;}
+        flex-direction: row;
+        justify-content: space-between;
+        align-items : center;
+        padding : 0;
+        margin : 0;
+        #status-laporan {
+           margin : 0;
+        }
+
+        #status-laporan[data-status="Terverifikasi"] { color: green; }
+        #status-laporan[data-status="Menunggu Verifikasi"] { color: orange; }
+        #status-laporan[data-status="Tidak Terverifikasi"] { color: red; }
 
         p:nth-child(1) {
-            margin: 0;
             color: #626F47;
             font-weight: bold;
             font-size: 25px;
+            margin : 0;
         }
     }
+
     span#header-laporan ~ span {
         display: flex;
         align-items: center;
+        margin: 0 !important;
+        padding: 0 0 !important;
+        height : 30px;
+
         h3 {
-            margin: 0;
-            width: 40px;
-            margin-right: 50px;
+            width: 70px; 
+            margin : 0;
+            margin-right: 20px;
+            font-size: 12px;
         }
     }
-    img {
-        width: 150px;
-    }
-    .log-pembaruan {
-        display: flex;
-        align-items: center;
-        p:nth-child(1) {
-            width: 100px;
-            margin: 0;
+
+    #pembaruan {
+        display : flex;
+        flex-direction : column;
+        gap : 0;
+
+        h3 {
+            margin-top : 5px;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        ul {
+            margin: 4px 0 ;
+            padding : 0;
+            height : 25px;
+        }
+
+        li {
+            margin : 0;
+            margin-bottom: 4px;
+            display : flex;
+            padding : 0;
+            padding-left : 12px;
+             p{
+                margin : 0;
+                padding : 0;
+             }
         }
     }
+
+    #foto-kejadian {
+        h3 {
+            margin : 0;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        img {
+            width: 150px;
+        }
+    }
+
     div#action-laporan {
         display: flex;
         flex-direction: row;
         justify-content: center;
+        align-items: center;
         margin-top: 10px;
         gap: 10px;
+
         a.delete-btn {
             background: none;
             border: none;
@@ -201,26 +249,25 @@ h1 {
                 width: 40px;
             }
         }
+
         a#perbarui-laporan {
             font-weight: bold;
             background-color: #626F47;
-            color : white;
+            color: white;
             border-radius: 10px;
             padding: 10px;
             text-decoration: none;
             text-align: center;
-            margin: 0;
             width: 200px;
-            height: 20px;
             font-size: 15px;
         }
+
         .disabled-btn {
             pointer-events: none;
             filter: grayscale(100%);
             cursor: not-allowed;
         }
     }
-    
 }
 
 #grey-filter {
