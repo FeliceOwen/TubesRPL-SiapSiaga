@@ -50,8 +50,11 @@
                         Lihat Detail
                     </a>
                 </div>
-
             </div>
+
+            <p th:if="${daftarLaporan == null or #lists.isEmpty(daftarLaporan)}">
+                    Belum ada laporan warga yang terverifikasi.
+            </p>
     </main>
 
    <nav class="bottom-nav">

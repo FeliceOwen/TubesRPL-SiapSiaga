@@ -128,13 +128,22 @@ input[type="file"] {
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: background-color 0.2s;
     width: 250px;
 
 }
 
 .btn-import:hover {
-    background-color: #4F5A39;
+    background-color: #626F47;
+}
+
+.btn-import:disabled {
+    background-color: #626F47;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-import:disabled:hover {
+    background-color: #626F47;
 }
 
 .hasil-import {
