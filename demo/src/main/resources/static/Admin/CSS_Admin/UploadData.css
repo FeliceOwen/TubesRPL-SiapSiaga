@@ -120,15 +120,8 @@ input[type="file"] {
 }
 
 .btn-import {
-<<<<<<< HEAD
-<<<<<<< Updated upstream
-    background-color: #666;
-=======
     background-color: #626F47;
->>>>>>> Stashed changes
-=======
     background-color: #666;
->>>>>>> f79930d7e8ea793f27ed281cfcb850d625c10e4b
     color: #ffffff;
     border: none;
     padding: 10px 24px;
@@ -136,13 +129,22 @@ input[type="file"] {
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: background-color 0.2s;
     width: 250px;
 
 }
 
 .btn-import:hover {
-    background-color: #4F5A39;
+    background-color: #626F47;
+}
+
+.btn-import:disabled {
+    background-color: #626F47;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-import:disabled:hover {
+    background-color: #626F47;
 }
 
 .hasil-import {
