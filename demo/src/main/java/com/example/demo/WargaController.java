@@ -252,11 +252,12 @@ public class WargaController {
         update.setId_update(id_laporan + "-" + id_update);
 
        Optional<LaporanBencana> laporanOpt = laporanRepo.findById(id_laporan);
-
         if (laporanOpt.isEmpty()) {
             redirectAttributes.addFlashAttribute("eror", "Laporan tidak ditemukan");
             return "redirect:/laporansaya/";
         }
+        LaporanBencana laporan = laporanOpt.get();
+        update.setId_laporan(laporan);
 
         // input NIK sebagai id pelapor
         String nik = (String) session.getAttribute("nik");

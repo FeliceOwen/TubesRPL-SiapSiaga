@@ -4,6 +4,7 @@
         <title>Instruksi Buat Laporan</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/Warga/report-action.css}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -218,23 +219,7 @@
                         box-sizing: border-box;
                     }
                     #submit-laporan {
-                        position: fixed;
-                        bottom: 15px;
-                        left: 50%;
-                        transform: translateX(-50%);
-                        width: calc(100% - 40px);
-                        max-width: 500px;
-
-                        font-size: 25px;
-                        background-color: #626F47;
-                        padding: 20px;
-                        border-radius: 15px;
-                        font-weight: bold;
-
-                        box-sizing: border-box;
-                        text-align: center;
-                        text-decoration: none;
-                        color: white;
+                        margin-top: 20px;
                     }
                 }
                 div#bencana, div#lokasi {
@@ -342,7 +327,7 @@
                         <textarea th:field="*{catatan}" placeholder="Tambah catatan kejadian di sini" required></textarea>
                     </div>
                 </div>
-                <button type="submit" id="submit-laporan">
+                <button type="submit" id="submit-laporan" class="report-action">
                     Buat Laporan
                 </button>
             </form>
