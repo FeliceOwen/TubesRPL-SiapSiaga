@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -133,13 +134,24 @@ public class WargaController {
             @ModelAttribute LaporanBencana laporan,
             @ModelAttribute WilayahRequest wilayah,
             HttpSession session,
-            RedirectAttributes redirectAtrributes,
+            RedirectAttributes redirectAttributes,
             @RequestParam("id_bencana") String idbencana,
             @RequestParam("fotofile") MultipartFile fileFoto) throws IOException {
 
         // input NIK sebagai id pelapor
         String nik = (String) session.getAttribute("nik");
-        Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
+        if (nik == null) {
+           redirectAttributes.addFlashAttribute("error", "Sesi Anda telah habis. Lakukan login ulang");
+           return "redirect:/login";
+        } 
+        Optional<Warga> warga_pelapor_opt = wargaRepo.findById(nik);
+        if (warga_pelapor_opt.isEmpty()) {
+            session.invalidate();
+            redirectAttributes.addFlashAttribute("error", "Data akun tidak ditemukan. Lakukan login kembali");
+            return "redirect:/login";
+        }
+        Warga warga_pelapor = warga_pelapor_opt.get();
+
         laporan.setId_warga(warga_pelapor);
 
         Provinsi prov = provinsiRepo.findById(wilayah.getId_provinsi()).orElseGet(()
@@ -197,9 +209,15 @@ public class WargaController {
     }
 
      @GetMapping("laporansaya/")
-    public String tampilkanLaporan(HttpSession session, Model model) {
-        String id_pelapor = (String) session.getAttribute("nik");
-        model.addAttribute("laporanList", laporanRepo.findLaporanSaya(id_pelapor));
+    public String tampilkanLaporan(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+        // input NIK sebagai id pelapor
+        String nik = (String) session.getAttribute("nik");
+        if (nik == null) {
+           redirectAttributes.addFlashAttribute("error", "Sesi Anda telah habis. Lakukan login ulang");
+           return "redirect:/login";
+        } 
+
+        model.addAttribute("laporanList", laporanRepo.findLaporanSaya(nik));
         Map<String, List<UpdateBencana>> pembaruanMapByLaporan = updateRepo.findAll().stream()
                                                                     .filter(u -> u.getId_laporan() != null && u.getId_laporan().getId_laporan() != null)
                                                       .collect(Collectors.groupingBy(u -> u.getId_laporan().getId_laporan().trim()));
@@ -225,6 +243,7 @@ public class WargaController {
     public String kirimLaporan(
             Model model,
             @ModelAttribute UpdateBencana update,
+            RedirectAttributes redirectAttributes,
             HttpSession session,
             @PathVariable("id") String id_laporan,
             @RequestParam("fotofile") MultipartFile fileFoto) throws IOException  {
@@ -232,21 +251,26 @@ public class WargaController {
         long id_update = updateRepo.count() + 1;
         update.setId_update(id_laporan + "-" + id_update);
 
-        LaporanBencana laporan = laporanRepo.findById(id_laporan).orElse(null);
-        update.setId_laporan(laporan);
+       Optional<LaporanBencana> laporanOpt = laporanRepo.findById(id_laporan);
+
+        if (laporanOpt.isEmpty()) {
+            redirectAttributes.addFlashAttribute("eror", "Laporan tidak ditemukan");
+            return "redirect:/laporansaya/";
+        }
 
         // input NIK sebagai id pelapor
         String nik = (String) session.getAttribute("nik");
         if (nik == null) {
+           redirectAttributes.addFlashAttribute("error", "Sesi Anda telah habis. Lakukan login ulang");
+           return "redirect:/login";
+        } 
+        Optional<Warga> warga_pelapor_opt = wargaRepo.findById(nik);
+        if (warga_pelapor_opt.isEmpty()) {
             session.invalidate();
+            redirectAttributes.addFlashAttribute("error", "Data akun tidak ditemukan. Lakukan login kembali");
             return "redirect:/login";
         }
-        Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
-        if (warga_pelapor == null) {
-            session.invalidate();
-            return "redirect:/login";
-        }
-        update.setNik(warga_pelapor);
+        Warga warga_pelapor = warga_pelapor_opt.get();
 
          // input file foto
         if (!fileFoto.isEmpty()) {
@@ -265,9 +289,15 @@ public class WargaController {
     }
 
     @GetMapping("hapuslaporan/{id}")
-    public String hapusLaporan(@PathVariable("id") String id_laporan) {
-        LaporanBencana laporan = laporanRepo.findById(id_laporan)
-                                 .orElseThrow(() -> new RuntimeException("User tidak ditemukan"));
+    public String hapusLaporan(@PathVariable("id") String id_laporan, RedirectAttributes redirectAttributes) {
+        Optional<LaporanBencana> laporanOpt = laporanRepo.findById(id_laporan);
+
+        if (laporanOpt.isEmpty()) {
+            redirectAttributes.addFlashAttribute("eror", "Laporan tidak ditemukan");
+            return "redirect:/laporansaya/";
+        }
+
+        LaporanBencana laporan = laporanOpt.get();
 
         laporan.setStatusHapus(1);
 
