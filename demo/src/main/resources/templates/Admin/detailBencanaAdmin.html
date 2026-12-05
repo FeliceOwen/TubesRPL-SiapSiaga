@@ -57,21 +57,14 @@
 
                 <div class="foto">
                     <p>Foto Kejadian</p>
-<<<<<<< HEAD
-<<<<<<< Updated upstream
-                    <img th:if="${laporan.foto != null}" 
-                         th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
-                         alt="Foto Kejadian">
-=======
 
                     <img th:if="${laporan.foto != null}" 
                          th:src="@{${laporan.foto}}" alt="gambar-laporan">
->>>>>>> Stashed changes
-=======
+
                     <img th:if="${laporan.foto != null}" 
                          th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
                          alt="Foto Kejadian">
->>>>>>> f79930d7e8ea793f27ed281cfcb850d625c10e4b
+
                     <div th:if="${laporan.foto == null}" class="empty-img-box">
                         Tidak ada foto
                     </div>
