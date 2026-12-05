@@ -57,6 +57,10 @@
                         <a id="detail-pengumuman" th:href="@{/warga/detailpengumuman/{idLaporan}/{idPengumuman}(idLaporan=${pengumuman.idLaporan}, idPengumuman=${pengumuman.idPengumuman})}">Lihat Detail</a>
                     </div>
                    <img class="gambar-pengumuman" th:src="@{${pengumuman.gambar}!=null} ? @{${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
+                </div>
+                <p class="empty" th:if="${pengumuman == null or #lists.isEmpty(pengumuman)}">
+                    Belum ada pengumuman.
+                </p>
             </div>
         </main>
          <nav>

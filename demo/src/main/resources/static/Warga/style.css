@@ -52,6 +52,10 @@ nav {
 .hidden {
     display: none !important;
 }
+p.empty {
+    font-style: italic;
+    color: grey;
+}
 
 /* for index.html */
 h1 {
@@ -142,58 +146,111 @@ h1 {
 
 /* for laporan.html */
 .card-laporan {
+    background-color: #F5ECD5;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+
     h3, p {
         margin: 0;
     }
-    background-color: #F5ECD5;
-    border-radius: 10px;
-    padding: 10px;
-    margin-top : 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 10px;
+
     #header-laporan {
-        margin: 0;
         display: flex;
-        flex-direction: column;
-        #status-laporan[data-status="Terverifikasi"] {color: green;}
-        #status-laporan[data-status="Menunggu Verifikasi"] {color: orange;}
-        #status-laporan[data-status="Tidak Terverifikasi"] {color: red;}
+        flex-direction: row;
+        justify-content: space-between;
+        align-items : center;
+        padding : 0;
+        margin : 0;
+        #status-laporan {
+           margin : 0;
+        }
+
+        #status-laporan[data-status="Terverifikasi"] { color: green; }
+        #status-laporan[data-status="Menunggu Verifikasi"] { color: orange; }
+        #status-laporan[data-status="Tidak Terverifikasi"] { color: red; }
 
         p:nth-child(1) {
-            margin: 0;
             color: #626F47;
             font-weight: bold;
             font-size: 25px;
+            margin : 0;
         }
     }
+
     span#header-laporan ~ span {
         display: flex;
         align-items: center;
+        margin: 0 !important;
+        padding: 0 0 !important;
+        height : 30px;
+
         h3 {
-            margin: 0;
-            width: 40px;
-            margin-right: 50px;
+            width: 70px; 
+            margin : 0;
+            margin-right: 20px;
+            font-size: 12px;
         }
     }
-    img {
-        width: 150px;
-    }
-    .log-pembaruan {
-        display: flex;
-        align-items: center;
-        p:nth-child(1) {
-            width: 100px;
-            margin: 0;
+
+    #pembaruan {
+        display : flex;
+        flex-direction : column;
+        h3 {
+            margin-top : 5px;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        ul {
+            margin: 4px 0;
+            padding : 0;
+        }
+
+        li {
+            margin : 0;
+            margin-bottom: 4px;
+            display : flex;
+            padding : 0;
+            padding-left : 12px;
+            p{
+                margin : 0;
+                margin-right: 10px;
+                padding : 0;
+            }
         }
     }
+
+    #foto-kejadian {
+        h3 {
+            margin : 0;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+        img {
+            width: 150px;
+        }
+        .log-pembaruan {
+            display: flex;
+            align-items: center;
+            p:nth-child(1) {
+                width: 100px;
+                margin: 0;
+            }
+        }
+    }
+
     div#action-laporan {
         display: flex;
         flex-direction: row;
         justify-content: center;
+        align-items: center;
         margin-top: 10px;
         gap: 10px;
+
         a.delete-btn {
             background: none;
             border: none;
@@ -201,26 +258,28 @@ h1 {
                 width: 40px;
             }
         }
+
         a#perbarui-laporan {
             font-weight: bold;
             background-color: #626F47;
-            color : white;
+            color: white;
             border-radius: 10px;
             padding: 10px;
             text-decoration: none;
             text-align: center;
-            margin: 0;
             width: 200px;
-            height: 20px;
             font-size: 15px;
         }
+
         .disabled-btn {
             pointer-events: none;
             filter: grayscale(100%);
             cursor: not-allowed;
+            img {
+                width: 40px;
+            }
         }
     }
-    
 }
 
 #grey-filter {
@@ -283,23 +342,14 @@ h1 {
     }
 }
 footer.action-button {
-    background-color: #626F47;
-    padding: 20px;
-    border-radius: 10px;
-    margin: 50%;
-    font-weight: bold;
     margin: 20px;
-    text-align: center;
-    a {
-        text-decoration: none;
-        color: white;
-    }
 }
 
 
 
 /* for detail_pengumuman */
 main.detail-pengumuman {
+    padding-bottom: 0;
     h1 {
         margin-left: 20px;
         color: #626F47;
@@ -310,6 +360,9 @@ main.detail-pengumuman {
         padding-top:2px;
         border-radius: 10px;
         margin: 20px;
+        img {
+            width: 150px;
+        }
         h3 {
             color:#5D5D5D;
         }
@@ -328,6 +381,7 @@ main.detail-pengumuman {
                     margin-bottom: 25px;
                 }
             }
+        }
     }
     #waktu-pengumuman {
         display: flex;
@@ -342,11 +396,11 @@ main.detail-pengumuman {
             }
         }
     }
-    }
 }
 
 .log {
-    margin: 20px; 
+    margin-left: 40px;
+    margin-top: 0;
     .card-log {
         background-color: #626F47;
         color: white;
@@ -366,135 +420,3 @@ main.detail-pengumuman {
         }
     }
 }
-
-/* for laporan */
-.card-laporan {
-    h3, p {
-        margin: 0;
-        background-color: #F5ECD5;
-        border-radius: 10px;
-        padding: 10px;
-        margin-top : 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        font-size: 10px;
-        #header-laporan {
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            #status-laporan[data-status="Terverifikasi"] {color: green;}
-            #status-laporan[data-status="Menunggu Verifikasi"] {color: orange;}
-            #status-laporan[data-status="Tidak Terverifikasi"] {color: red;}
-
-            p:nth-child(1) {
-                margin: 0;
-                color: #626F47;
-                font-weight: bold;
-                font-size: 25px;
-            }
-        }
-        span#header-laporan ~ span {
-            display: flex;
-            align-items: center;
-            h3 {
-                margin: 0;
-                width: 40px;
-                margin-right: 50px;
-            }
-        }
-        img {
-            width: 150px;
-        }
-        .log-pembaruan {
-            display: flex;
-            align-items: center;
-            p:nth-child(1) {
-                width: 100px;
-                margin: 0;
-            }
-        }
-        div#action-laporan {
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            margin-top: 10px;
-            gap: 10px;
-            a.delete-btn {
-                background: none;
-                border: none;
-                img {
-                    width: 40px;
-                }
-            }
-            a#perbarui-laporan {
-                font-weight: bold;
-                background-color: #626F47;
-                color : white;
-                border-radius: 10px;
-                padding: 10px;
-                text-decoration: none;
-                text-align: center;
-                margin: 0;
-                width: 200px;
-                height: 20px;
-                font-size: 15px;
-            }
-            .disabled-btn {
-                pointer-events: none;
-                filter: grayscale(100%);
-                cursor: not-allowed;
-            }
-        }
-    }
-    
-}
-
-#grey-filter {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 10;
-}
-
-#konfirmasi-hapus {
-    display: flex;
-    background-color: white;
-    position: fixed;
-    top: 40%;
-    margin: 10px;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border-radius: 20px;
-    gap: 0;
-    padding: 10px;
-    z-index: 20;
-    h2 {
-        margin: 0;
-    }
-    p {
-        margin: 0;
-    }
-    #action-konfirmasi {
-        margin-top: 30px;
-        margin-bottom: 20px;
-        a {
-            border-radius: 20px;
-            padding: 10px;
-            margin: 10px;
-            color: white;
-            font-weight: bold;
-        }
-        a:nth-child(1) {
-            background-color: gray;
-        }
-        a:nth-child(2) {
-            background-color: red;
-        }
-    }
-}
-
