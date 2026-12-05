@@ -342,6 +342,7 @@ footer.action-button {
 
 /* for detail_pengumuman */
 main.detail-pengumuman {
+    padding-bottom: 0;
     h1 {
         margin-left: 20px;
         color: #626F47;
@@ -388,7 +389,6 @@ main.detail-pengumuman {
 }
 
 .log {
-    margin: 20px; 
     .card-log {
         background-color: #626F47;
         color: white;
