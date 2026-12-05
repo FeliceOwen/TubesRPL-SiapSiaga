@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Profil Petugas | SiapSiaga</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" th:href="@{/Petugas/CSS/ProfilPetugas.css}">
+    </head>
+    <body>
+        <header>
+            SiapSiaga
+        </header>
+
+        <main>
+            <img class="avatar" src="../assets/profile-black.png" th:src="@{/assets/profile-black.png}" alt="Profil">
+            <h2 id="role" th:text="${role}">Petugas</h2>
+            <div id="biodata">
+                <div>
+                    <label>NIK</label>
+                    <p th:text="${nik}">NIK Petugas</p>
+                </div>
+                <div>
+                    <label>Nama</label>
+                    <p th:text="${nama}">Nama Petugas</p>
+                </div>
+            </div>
+            <a id="logout" href="#" th:href="@{/logout}">Logout</a>
+        </main>
+
+        <nav class="bottom-nav">
+            <a th:href="@{/petugas/dashboard}" href="DashboardPetugas.html" class="nav-item">
+                <img src="../assets/home-black.png" th:src="@{/assets/home-black.png}" alt="Beranda" class="nav-icon">
+            </a>
+
+            <a th:href="@{/laporan-warga}" href="LaporanWarga.html" class="nav-item">
+                <img src="../assets/report-black.png" th:src="@{/assets/report-black.png}" alt="Laporan" class="nav-icon">
+            </a>
+
+            <a th:href="@{/petugas/profil}" href="ProfilPetugas.html" class="nav-item">
+                <img src="../assets/profile-green.png" th:src="@{/assets/profile-green.png}" alt="Profil" class="nav-icon">
+            </a>
+        </nav>
+    </body>
+</html>
