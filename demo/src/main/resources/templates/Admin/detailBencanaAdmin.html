@@ -59,6 +59,9 @@
                     <p>Foto Kejadian</p>
 
                     <img th:if="${laporan.foto != null}" 
+                         th:src="@{${laporan.foto}}" alt="gambar-laporan">
+
+                    <img th:if="${laporan.foto != null}" 
                          th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
                          alt="Foto Kejadian">
 

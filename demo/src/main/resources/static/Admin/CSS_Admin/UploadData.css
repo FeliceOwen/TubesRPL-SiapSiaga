@@ -120,8 +120,8 @@ input[type="file"] {
 }
 
 .btn-import {
-    background-color: #666;
     background-color: #626F47;
+    background-color: #666;
     color: #ffffff;
     border: none;
     padding: 10px 24px;

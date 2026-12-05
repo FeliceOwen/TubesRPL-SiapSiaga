@@ -27,7 +27,10 @@ main {
 }
 
 main > img {
-    width: 110px;
+    width: 220px;
+    max-width: 100%;
+    height: 110px;
+    object-fit: cover;
     margin-bottom: 25px;
 }
 

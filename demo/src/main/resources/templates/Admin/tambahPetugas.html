@@ -12,6 +12,7 @@
     <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/tambahPetugas.css}">
 </head>
 
+
 <script>
     document.addEventListener("DOMContentLoaded", async function () {
         const WILAYAH_API = "https://www.emsifa.com/api-wilayah-indonesia/v2";
@@ -19,7 +20,6 @@
         const kot = document.getElementById("kotaLokasiKerja");
 
         try {
-            kot.disabled = true;
 
             // Ambil seluruh provinsi
             const resProvinsi = await fetch(WILAYAH_API + "/provinces.json");
@@ -60,7 +60,6 @@
                 kot.appendChild(option);
             });
 
-            kot.disabled = false;
 
         } catch (err) {
             console.error("Gagal memuat Kabupaten/Kota:", err);
@@ -68,6 +67,7 @@
         }
     });
 </script>
+
 
 <body>
 
@@ -109,27 +109,21 @@
                 </div>
 
                 <div class="form-group">
-    <label for="kotaLokasiKerja">Kota</label>
-    <select id="kotaLokasiKerja" name="kota_kerja" class="form-control" required disabled>
-        <option value="">Pilih Kota</option>
-    </select>
-</div>
+                    <label for="kotaLokasiKerja">Kota</label>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-
-                    <input type="password" id="password" name="password" class="form-control"
-                        placeholder="Masukkan Password" minlength="8" maxlength="10" required>
+                    <select id="kotaLokasiKerja" name="kota_kerja" class="form-control" required>
+                        <option value="">Pilih Kota</option>
+                    </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-        
-                    <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan Password"
-                        minlength="8" maxlength="10" required>
-                </div>
         </div>
 
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan Password"
+                minlength="8" maxlength="10" required>
+        </div>
 
         <button type="submit" class="btn-submit">
             Tambah Petugas

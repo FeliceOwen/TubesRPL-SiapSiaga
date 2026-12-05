@@ -199,8 +199,6 @@ h1 {
     #pembaruan {
         display : flex;
         flex-direction : column;
-        gap : 0;
-
         h3 {
             margin-top : 5px;
             font-size: 12px;
@@ -218,10 +216,11 @@ h1 {
             display : flex;
             padding : 0;
             padding-left : 12px;
-             p{
+            p{
                 margin : 0;
+                margin-right: 10px;
                 padding : 0;
-             }
+            }
         }
     }
 

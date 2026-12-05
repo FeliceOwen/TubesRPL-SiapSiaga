@@ -67,9 +67,10 @@
                             <img th:src="@{${laporan.gambar}}" alt="gambar-laporan">
                         </div>
                         <div id="action-laporan">
-                            <a id="perbarui-laporan" th:href="@{/warga/perbarui/{id}(id=${laporan.id})}">Perbarui Laporan</a> 
+                            <a id="perbarui-laporan" th:href="@{/warga/perbarui/{id}(id=${laporan.id})}"
+                                th:classappend="${laporan.status == 'Menunggu Verifikasi' || laporan.status == 'Terverifikasi / On progress'} ? '' : 'disabled-btn'">Perbarui Laporan</a> 
                             <a th:data-id="${laporan.id}" 
-                               th:classappend="${laporan.status == 'Terverifikasi / On Progress'} ? 'disabled-btn' : 'delete-btn'">
+                               th:classappend="${laporan.status == 'Menunggu Verifikasi'} ? 'delete-btn' : 'disabled-btn'">
                                 <img th:src=@{/assets/delete-red.png} alt="delete-btn">
                             </a>
                         </div>
@@ -127,7 +128,7 @@
             }
 
             const selectFilter = document.querySelector("select#filter-status");
-            const cardLaporan = document.querySelectorAll(".card");
+            const cardLaporan = document.querySelectorAll(".card-laporan");
 
             selectFilter.addEventListener("change", function() {
                 const chosenStatusId = selectFilter.value;
