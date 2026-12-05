@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="https://www.thymeleaf.org">
+<<<<<<< Updated upstream
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard Admin SiapSiaga</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/dashboardAdmin.css}">
+    </head>
+    <body>
+        <header>
+            <h1>SiapSiaga</h1>
+        </header>
+
+        <main>
+            <section>
+                <h2>Statistik Bencana</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Kebakaran</div>
+                        <div class="value" th:text="${statistik['Kebakaran Hutan']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Gunung<br>Meletus</div>
+                        <div class="value" th:text="${statistik['Gunung Meletus']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Gempa</div>
+                        <div class="value" th:text="${statistik['Gempa Bumi']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Keracunan<br>Makanan</div>
+                        <div class="value" th:text="${statistik['Keracunan MBG']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Banjir</div>
+                        <div class="value" th:text="${statistik['Banjir']}">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Tanah<br>Longsor</div>
+                        <div class="value" th:text="${statistik['Tanah Longsor']}">0</div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="pengumuman">
+                <h2>Pengumuman</h2>
+
+                <div class="announcement-card"  th:each="pengumuman : ${daftarPengumuman}">
+                    <img class="announcement-img" th:src="${pengumuman.gambar != null} ? @{'/assets/' + ${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title"
+                            th:text="${pengumuman.jenis}">
+                            Jenis Bencana
+                        </h3>
+
+                        <div class="announcement-meta">
+                            <p>
+                                Lokasi:
+                                <span th:text="${pengumuman.lokasi}"></span>
+                            </p>
+
+                            <p>
+                                Tanggal:
+                                <span th:text="${pengumuman.tanggal}"></span>
+                            </p>
+
+                            <p>
+                                Jam:
+                                <span th:text="${pengumuman.jam}"></span>
+                            </p>
+                        </div>
+
+                        <div class="announcement-note">
+                            <span class="note-title">Catatan:</span>
+                            <span th:text="${pengumuman.catatan}"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p th:if="${daftarPengumuman == null or #lists.isEmpty(daftarPengumuman)}">
+                    Belum ada pengumuman.
+                </p>
+            </section>
+
+        </main>
+
+        <nav class="bottom-nav">
+            <a th:href="@{/admin/dashboard}" class="nav-item">
+                <img src="../assets/dashboard-green.png" alt="Beranda" class="nav-icon">
+            </a>
+
+             <a th:href="@{/admin/laporan-warga}" class="nav-item">
+                <img src="../assets/report-black.png" alt="Laporan" class="nav-icon">
+            </a>
+
+            <a th:href="@{/admin/import-data}" class="nav-item">
+                <img src="../assets/importData-black.png" alt="Import" class="nav-icon">
+            </a>
+
+            <a th:href="@{/admin/profil}" class="nav-item">
+                <img src="../assets/profile-black.png" alt="Profil" class="nav-icon">
+            </a>
+        </nav>
+    </body>
+=======
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin SiapSiaga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/dashboardAdmin.css}">
+</head>
+
+<body>
+    <header>
+        <h1>SiapSiaga</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Statistik Bencana</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="label">Kebakaran</div>
+                    <div class="value" th:text="${statistik['Kebakaran Hutan']}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Gunung<br>Meletus</div>
+                    <div class="value" th:text="${statistik['Gunung Meletus']}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Gempa</div>
+                    <div class="value" th:text="${statistik['Gempa Bumi']}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Keracunan<br>Makanan</div>
+                    <div class="value" th:text="${statistik['Keracunan MBG']}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Banjir</div>
+                    <div class="value" th:text="${statistik['Banjir']}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Tanah<br>Longsor</div>
+                    <div class="value" th:text="${statistik['Tanah Longsor']}">0</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="pengumuman">
+            <h2>Pengumuman</h2>
+
+            <div class="announcement-card" th:each="pengumuman : ${daftarPengumuman}">
+                <img class="announcement-img" th:src="${pengumuman.gambar != null} ? @{${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
+                <div class="announcement-content">
+                    <h3 class="announcement-title" th:text="${pengumuman.jenis}">
+                        Jenis Bencana
+                    </h3>
+
+                    <div class="announcement-meta">
+                        <p>
+                            Lokasi:
+                            <span th:text="${pengumuman.lokasi}"></span>
+                        </p>
+
+                        <p>
+                            Tanggal:
+                            <span th:text="${pengumuman.tanggal}"></span>
+                        </p>
+
+                        <p>
+                            Jam:
+                            <span th:text="${pengumuman.jam}"></span>
+                        </p>
+                    </div>
+
+                    <div class="announcement-note">
+                        <span class="note-title">Catatan:</span>
+                        <span th:text="${pengumuman.catatan}"></span>
+                    </div>
+
+                </div>
+            </div>
+
+            <p th:if="${daftarPengumuman == null or #lists.isEmpty(daftarPengumuman)}">
+                Belum ada pengumuman.
+            </p>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a th:href="@{/admin/dashboard}" class="nav-item">
+            <img src="../assets/dashboard-green.png" alt="Beranda" class="nav-icon">
+        </a>
+
+        <a th:href="@{/admin/laporan-warga}" class="nav-item">
+            <img src="../assets/report-black.png" alt="Laporan" class="nav-icon">
+        </a>
+
+        <a th:href="@{/admin/import-data}" class="nav-item">
+            <img src="../assets/importData-black.png" alt="Import" class="nav-icon">
+        </a>
+
+        <a th:href="@{/admin/profil}" class="nav-item">
+            <img src="../assets/profile-black.png" alt="Profil" class="nav-icon">
+        </a>
+    </nav>
+</body>
+
+>>>>>>> Stashed changes
+</html>
