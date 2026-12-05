@@ -45,7 +45,9 @@ public class PetugasController {
     // 1. Daftar Laporan Warga
     @GetMapping("/laporan-warga")
     public String laporanWarga(Model model) {
-        List<LaporanBencana> daftarLaporan = laporanRepo.findAll();
+        List<LaporanBencana> daftarLaporan = laporanRepo.findAll().stream()
+            .filter(l -> l.getStatusHapus() == 0)
+            .collect(java.util.stream.Collectors.toList());
 
         java.util.Map<String, Integer> prioritasStatus = java.util.Map.of(
                 "ST1", 1, // Menunggu Verifikasi
@@ -83,6 +85,10 @@ public class PetugasController {
     public String detailLaporan(@PathVariable("id") String id, Model model) {
         LaporanBencana laporan = laporanRepo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Laporan tidak ditemukan: " + id));
+
+        if (laporan.getStatusHapus() != 0) {
+        return "redirect:/laporan-warga";
+        }
 
         List<LogPenanganan> penanganan = logRepo.findByIdLaporan(id);
         model.addAttribute("penanganan", penanganan);
