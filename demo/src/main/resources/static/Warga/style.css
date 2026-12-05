@@ -272,6 +272,9 @@ h1 {
             pointer-events: none;
             filter: grayscale(100%);
             cursor: not-allowed;
+            img {
+                width: 40px;
+            }
         }
     }
 }
