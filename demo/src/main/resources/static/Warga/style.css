@@ -329,17 +329,7 @@ h1 {
     }
 }
 footer.action-button {
-    background-color: #626F47;
-    padding: 20px;
-    border-radius: 10px;
-    margin: 50%;
-    font-weight: bold;
     margin: 20px;
-    text-align: center;
-    a {
-        text-decoration: none;
-        color: white;
-    }
 }
 
 
