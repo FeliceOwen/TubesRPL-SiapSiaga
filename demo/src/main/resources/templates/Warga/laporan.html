@@ -26,6 +26,16 @@
                     <option th:each="status : ${statusList}" th:text="${status.status_verifikasi}" th:value="${status.id_status}"></option>
                 </select>
 
+                <div
+                    class="alert alert-error"
+                    id="laporan-alert"
+                    role="alert"
+                    th:attr="data-error=${error}"
+                    hidden
+                    >
+                    <span class="alert-msg" id="laporan-alert-message"></span>
+                </div>
+
                 <div class="card" th:each="laporan : ${laporanList}" th:data-id-status="${laporan.idStatus}">
                     <div class="card-laporan">
                         <span id="header-laporan">

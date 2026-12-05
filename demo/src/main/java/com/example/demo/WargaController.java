@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -140,6 +141,10 @@ public class WargaController {
         // input NIK sebagai id pelapor
         String nik = (String) session.getAttribute("nik");
         Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
+        if (warga_pelapor == null) {
+           redirectAttributes.addFlashAttribute("error", "Sesi Anda telah habis. Lakukan login ulang");
+           return "redirect:/login";
+        } 
         laporan.setId_warga(warga_pelapor);
 
         Provinsi prov = provinsiRepo.findById(wilayah.getId_provinsi()).orElseGet(()
@@ -225,6 +230,7 @@ public class WargaController {
     public String kirimLaporan(
             Model model,
             @ModelAttribute UpdateBencana update,
+            RedirectAttributes redirectAttributes,
             HttpSession session,
             @PathVariable("id") String id_laporan,
             @RequestParam("fotofile") MultipartFile fileFoto) throws IOException  {
@@ -237,15 +243,11 @@ public class WargaController {
 
         // input NIK sebagai id pelapor
         String nik = (String) session.getAttribute("nik");
-        if (nik == null) {
-            session.invalidate();
-            return "redirect:/login";
-        }
         Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
         if (warga_pelapor == null) {
-            session.invalidate();
-            return "redirect:/login";
-        }
+           redirectAttributes.addFlashAttribute("error", "Sesi Anda telah habis. Lakukan login ulang");
+           return "redirect:/login";
+        } 
         update.setNik(warga_pelapor);
 
          // input file foto
@@ -265,9 +267,15 @@ public class WargaController {
     }
 
     @GetMapping("hapuslaporan/{id}")
-    public String hapusLaporan(@PathVariable("id") String id_laporan) {
-        LaporanBencana laporan = laporanRepo.findById(id_laporan)
-                                 .orElseThrow(() -> new RuntimeException("User tidak ditemukan"));
+    public String hapusLaporan(@PathVariable("id") String id_laporan, RedirectAttributes redirectAttributes) {
+        Optional<LaporanBencana> laporanOpt = laporanRepo.findById(id_laporan);
+
+        if (laporanOpt.isEmpty()) {
+            redirectAttributes.addFlashAttribute("eror", "Laporan tidak ditemukan");
+            return "redirect:/laporansaya/";
+        }
+
+        LaporanBencana laporan = laporanOpt.get();
 
         laporan.setStatusHapus(1);
 
