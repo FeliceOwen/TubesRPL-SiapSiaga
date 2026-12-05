@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Data SiapSiaga</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/importData.css}">
+
+</head>
+
+<body>
+
+    <header>
+        <h1>SiapSiaga</h1>
+    </header>
+
+    <main>
+
+        <div class="top-bar">
+            <h2 class="page-title">Manajemen Data</h2>
+        </div>
+
+        <div class="data-list">
+
+            <div class="data-card">
+                <h3>Import Data</h3>
+                <p>Unggah file untuk menambahkan data Petugas dan Admin.</p>
+                <a th:href="@{/admin/upload-data}" href="uploadData.html" class="btn-action">
+                    Upload Data
+                </a>
+            </div>
+
+            <div class="data-card">
+                <h3>Data Petugas</h3>
+                <p>Lihat dan kelola data Petugas beserta lokasi kerja yang terdaftar dalam sistem.</p>
+                <a th:href="@{/admin/data-petugas}" href="dataPetugas.html" class="btn-action">
+                    Lihat Data
+                </a>
+            </div>
+            
+            <div class="data-card">
+                <h3>Data Warga</h3>
+                <p>Lihat dan kelola data Warga yang terdaftar dalam sistem.</p>
+                <a th:href="@{/admin/data-warga}" href="dataWarga.html" class="btn-action">
+                    Lihat Data
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+
+        <a th:href="@{/admin/dashboard}" href="dashboardAdmin.html" class="nav-item">
+            <img th:src="@{/assets/home-black.png}" src="../assets/home-black.png"
+                 alt="Beranda" class="nav-icon">
+        </a>
+
+        <a th:href="@{/admin/laporan-warga}" class="nav-item">
+            <img th:src="@{/assets/report-black.png}" src="../assets/report-black.png"
+                 alt="Laporan" class="nav-icon">
+        </a>
+
+        <a th:href="@{/admin/import-data}" class="nav-item">
+            <img src="../assets/import_green.png" alt="Import" class="nav-icon">
+        </a>
+
+        <a th:href="@{/admin/profil}" class="nav-item">
+            <img th:src="@{/assets/profile-black.png}" src="../assets/profile-black.png"
+                 alt="Profil" class="nav-icon">
+        </a>
+
+    </nav>
+
+</body>
+</html>

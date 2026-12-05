@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Bencana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Petugas/CSS/DetailBencana.css}">
+
+</head>
+
+<body>
+    <header>SiapSiaga</header>
+
+    <main>
+
+        <div class="back">
+            <a th:href="@{/laporan-warga}">
+                <img th:src="@{/assets/back-black.png}" alt="Kembali">
+                Detail
+            </a>
+        </div>
+
+        <div class="container">
+
+            <!-- Kolom Kiri: Berisi 2 Kotak Terpisah (Detail & Pembaruan) -->
+            <div class="kolom-kiri">
+
+                <!-- Kotak 1: Detail Bencana -->
+                <section class="detail">
+
+                    <h2 class="judul" th:text="${laporan.id_bencana?.nama_bencana ?: '-'}">-</h2>
+
+                    <div class="informasi">
+                        <div class="label">Jenis Bencana</div>
+                        <div th:text="${laporan.id_bencana?.nama_bencana ?: '-'}">-</div>
+
+                        <div class="label">Tanggal Kejadian</div>
+                        <div th:text="${laporan.tanggalKejadian != null ? #temporals.format(laporan.tanggalKejadian, 'dd MMMM yyyy') : '-'}">-</div>
+
+                        <div class="label">Waktu Kejadian</div>
+                        <div th:text="${laporan.jamKejadian != null ? #temporals.format(laporan.jamKejadian, 'HH.mm') : '-'}">-</div>
+
+                        <div style="height: 8px;"></div>
+                        <div style="height: 8px;"></div>
+
+                        <div class="label">Lokasi</div>
+                        <div th:text="${laporan.id_kel != null ? laporan.id_kel.nama_kel + ', ' + laporan.id_kel.id_kec?.nama_kec + ', ' + laporan.id_kel.id_kec?.id_kota_kab?.nama_kota_kab + ', ' + laporan.id_kel.id_kec?.id_kota_kab?.id_provinsi?.nama_provinsi : '-'}">-</div>
+
+                        <div class="label">Sekolah</div>
+                        <div th:text="${laporan.id_sekolah?.nama_sekolah ?: '-'}">-</div>
+
+                        <div class="label">Catatan / Detail</div>
+                        <div th:text="${laporan.catatan ?: '-'}">-</div>
+
+                        <div class="label">Status Saat Ini</div>
+                        <div id="statusSaatIni" style="font-weight: 700; color: #626F47;" 
+                             th:attr="data-initial-text=${laporan.id_status?.status_verifikasi ?: '-'}"
+                             th:text="${laporan.id_status?.status_verifikasi ?: '-'}">-</div>
+                    </div>
+
+                    <div class="foto">
+                        <p>Foto Kejadian</p>
+                        <img th:src="${laporan != null and laporan.foto != null and !laporan.foto.isEmpty()} ? @{${laporan.foto}} : @{'/assets/' + ${gambarBencana}}"
+                             alt="gambar-pengumuman"/>
+                    </div>
+
+                </section>
+
+                <h3 class="update-judul">Pembaruan</h3>
+
+                <!-- Kotak 2: Pembaruan -->
+                <section class="update">
+
+                    <div class="informasi">
+                        <div class="label">Tanggal Kejadian</div>
+                        <div th:text="${laporan.tanggalKejadian != null ? #temporals.format(laporan.tanggalKejadian, 'dd MMMM yyyy') : '-'}">-</div>
+
+                        <div class="label">Waktu Kejadian</div>
+                        <div th:text="${laporan.jamKejadian != null ? #temporals.format(laporan.jamKejadian, 'HH.mm') : '-'}">-</div>
+
+                        <div style="height: 8px;"></div>
+                        <div style="height: 8px;"></div>
+
+                        <div class="label">Catatan / Detail</div>
+                        <div th:text="${laporan.catatan ?: '-'}">-</div>
+                    </div>
+
+                    <div class="foto">
+                        <p>Foto Kejadian</p>
+                        <img th:if="${laporan.foto != null}" 
+                             th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
+                             alt="Foto Kejadian">
+                        <div th:if="${laporan.foto == null}" class="empty-img-box">
+                            Tidak ada foto
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Bagian Kanan -->
+            <section class="penanganan">
+
+                <!-- Dropdown Status & Tombol Simpan (pakai kode ST1-ST4) -->
+                <form class="status-form" 
+                      th:action="@{/laporan/update-status/{id}(id=${laporan.id_laporan})}" 
+                      method="POST">
+
+                    <select class="status-select" id="status_verifikasi" name="status">
+                        <option value="ST1" th:selected="${laporan.id_status?.id_status == 'ST1'}">Menunggu Verifikasi</option>
+                        <option value="ST2" th:selected="${laporan.id_status?.id_status == 'ST2'}">Terverifikasi</option>
+                        <option value="ST3" th:selected="${laporan.id_status?.id_status == 'ST3'}">Tidak Terverifikasi</option>
+                        <option value="ST4" th:selected="${laporan.id_status?.id_status == 'ST4'}">Selesai</option>
+                    </select>
+
+                    <button type="submit" class="btn-simpan">Simpan</button>
+                </form>
+
+                <!-- Judul Log Penanganan & Tombol Tambah (aktif jika ST2) -->
+                <div class="log-header">
+                    <h2>Log Penanganan</h2>
+                    <a th:href="${laporan.id_status?.id_status == 'ST2' ? '/penanganan/tambah/' + laporan.id_laporan : '#'}" 
+                       class="btn-tambah"
+                       th:classappend="${laporan.id_status?.id_status != 'ST2' ? 'disabled' : ''}">
+                        Tambah
+                    </a>
+                </div>
+
+                <!-- Jika belum ada log penanganan -->
+                <div th:if="${#lists.isEmpty(penanganan)}" class="log">
+                    Belum ada data penanganan.
+                </div>
+
+                <!-- Kotak Log Penanganan (loop setiap item dalam list penanganan) -->
+                <div th:each="log : ${penanganan}" class="log">
+
+                    <div class="log-info">
+                        <div class="label">Jumlah Personel</div>
+                        <div>
+                            <span th:text="${log.jumlah_personel ?: '-'}">-</span>
+                            <span th:if="${log.jumlah_personel != null}"> orang</span>
+                        </div>
+
+                        <div class="label">Tanggal</div>
+                        <div th:text="${log.tanggal_penanganan != null ? #temporals.format(log.tanggal_penanganan, 'dd MMMM yyyy') : '-'}">-</div>
+
+                        <div class="label">Aktivitas</div>
+                        <div th:text="${log.aktivitas ?: '-'}">-</div>
+                    </div>
+
+                    <div class="foto-penanganan">
+                        <p>Foto Penanganan</p>
+                        <img th:if="${log.foto_penanganan != null}" 
+                             th:src="@{/penanganan/foto/{id}(id=${log.id_log})}"
+                             alt="Foto Penanganan">
+                        <div th:if="${log.foto_penanganan == null}" class="empty-img-box-dark">
+                            Tidak ada foto
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script th:src="@{/Petugas/JS/script.js}" defer></script>
+</body>
+</html>
