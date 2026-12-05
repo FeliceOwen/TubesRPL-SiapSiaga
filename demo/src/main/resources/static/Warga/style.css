@@ -204,8 +204,14 @@ h1 {
         }
 
         ul {
+<<<<<<< HEAD
             margin: 4px 0;
             padding : 0;
+=======
+            margin: 4px 0 ;
+            padding : 0;
+            height : 25px;
+>>>>>>> d3b0d03da9ff0b31caaf7a8e162701f262c47931
         }
 
         li {
