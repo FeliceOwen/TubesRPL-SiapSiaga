@@ -48,8 +48,9 @@
                         <label>Foto Kejadian</label>
                         <div class="image-preview-container">
                             <img class="image-preview"
-                                 th:src="${laporan != null and laporan.id_bencana != null} ? @{/assets/{file}(file=${#strings.toLowerCase(laporan.id_bencana.nama_bencana).replace(' ', '_') + '.jpg'})} : @{/assets/gunung_meletus.jpg}"
+                                 th:src="${laporan != null and laporan.foto != null and !laporan.foto.isEmpty()} ? @{${laporan.foto}} : @{'/assets/' + ${gambarBencana}}"
                                  alt="gambar-pengumuman"/>
+                                 
                         </div>
                     </div>
 
