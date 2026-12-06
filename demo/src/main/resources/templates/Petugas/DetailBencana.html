@@ -8,7 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/Petugas/CSS/DetailBencana.css}">
-
 </head>
 
 <body>
@@ -25,7 +24,7 @@
 
         <div class="container">
 
-            <!-- Kolom Kiri: Berisi 2 Kotak Terpisah (Detail & Pembaruan) -->
+            <!-- Kolom Kiri: Berisi 2 Bagian Terpisah (Detail & Pembaruan) -->
             <div class="kolom-kiri">
 
                 <!-- Kotak 1: Detail Bencana -->
@@ -69,39 +68,36 @@
 
                 </section>
 
-                <h3 class="update-judul">Pembaruan</h3>
-
-                <!-- Kotak 2: Pembaruan -->
+                <!-- Kotak 2: Pembaruan (Kotak Krem Luar, selalu muncul) -->
                 <section class="update">
-
-                    <div class="informasi">
-                        <div class="label">Tanggal Kejadian</div>
-                        <div th:text="${laporan.tanggalKejadian != null ? #temporals.format(laporan.tanggalKejadian, 'dd MMMM yyyy') : '-'}">-</div>
-
-                        <div class="label">Waktu Kejadian</div>
-                        <div th:text="${laporan.jamKejadian != null ? #temporals.format(laporan.jamKejadian, 'HH.mm') : '-'}">-</div>
-
-                        <div style="height: 8px;"></div>
-                        <div style="height: 8px;"></div>
-
-                        <div class="label">Catatan / Detail</div>
-                        <div th:text="${laporan.catatan ?: '-'}">-</div>
+                    <div class="log-header">
+                        <h2>Pembaruan</h2>
                     </div>
 
-                    <div class="foto">
-                        <p>Foto Kejadian</p>
-                        <img th:if="${laporan.foto != null}" 
-                             th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
-                             alt="Foto Kejadian">
-                        <div th:if="${laporan.foto == null}" class="empty-img-box">
-                            Tidak ada foto
+                    <div th:if="${daftarUpdate == null or daftarUpdate.isEmpty()}" class="log">
+                        Belum ada pembaruan terkait laporan ini.
+                    </div>
+
+                    <div th:each="upd : ${daftarUpdate}" class="log">
+                        <div class="log-info">
+                            <div class="label">Tanggal Pembaruan</div>
+                            <div th:text="${upd.tanggal_update != null ? #temporals.format(upd.tanggal_update, 'dd MMMM yyyy') : '-'}">-</div>
+
+                            <div class="label">Waktu Pembaruan</div>
+                            <div th:text="${upd.jam_update != null ? #temporals.format(upd.jam_update, 'HH.mm') : '-'}">-</div>
+
+                            <div class="label">Catatan / Detail</div>
+                            <div th:text="${upd.detail_update != null and !#strings.isEmpty(upd.detail_update) ? upd.detail_update : '-'}">-</div>
+                        </div>
+
+                        <div class="foto-penanganan">
+                            <p>Foto Pembaruan</p>
+                            <img th:src="@{${upd.foto}}" alt="Foto Pembaruan"/>
                         </div>
                     </div>
-
                 </section>
 
             </div>
-
             <!-- Bagian Kanan -->
             <section class="penanganan">
 
@@ -154,10 +150,10 @@
 
                     <div class="foto-penanganan">
                         <p>Foto Penanganan</p>
-                        <img th:if="${log.foto_penanganan != null}" 
-                             th:src="@{/penanganan/foto/{id}(id=${log.id_log})}"
-                             alt="Foto Penanganan">
-                        <div th:if="${log.foto_penanganan == null}" class="empty-img-box-dark">
+                        <img th:if="${log.foto_penanganan != null and !#strings.isEmpty(log.foto_penanganan)}" 
+                             th:src="@{${log.foto_penanganan}}"
+                             alt="Foto Penanganan"/>
+                        <div th:if="${log.foto_penanganan == null or #strings.isEmpty(log.foto_penanganan)}" class="empty-img-box-dark">
                             Tidak ada foto
                         </div>
                     </div>
