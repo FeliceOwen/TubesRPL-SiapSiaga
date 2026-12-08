@@ -136,9 +136,10 @@ public class PetugasController {
 
     @PostMapping("/penanganan/simpan/{id}")
     public String simpanLogPenanganan(@PathVariable("id") String id,
-            @RequestParam("totalPersonel") int totalPersonel,
+            @RequestParam("jumlahPersonel") int totalPersonel,
+            @RequestParam("tanggal") LocalDate tanggal,
             @RequestParam("aktivitas") String aktivitas,
-            @RequestParam(value = "foto", required = false) MultipartFile foto,
+            @RequestParam(value = "fotoPenanganan", required = false) MultipartFile foto,
             RedirectAttributes redirectAttributes) throws IOException {
 
         LaporanBencana laporan = laporanRepo.findById(id)
@@ -149,7 +150,7 @@ public class PetugasController {
         log.setId_laporan(laporan);
         log.setJumlah_personel(totalPersonel);
         log.setAktivitas(aktivitas);
-        log.setTanggal_penanganan(LocalDate.now());
+        log.setTanggal_penanganan(tanggal);
 
         if (foto != null && !foto.isEmpty()) {
             Path uploadPath = Paths.get("images/");
