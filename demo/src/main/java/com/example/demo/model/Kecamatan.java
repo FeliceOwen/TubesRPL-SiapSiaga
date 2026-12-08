@@ -23,7 +23,7 @@ public class Kecamatan {
     @Column(length=20)
     private String id_kec;
 
-    @Column(length=30)
+    @Column(length=100)
     private String nama_kec;  
     
     @ManyToOne
