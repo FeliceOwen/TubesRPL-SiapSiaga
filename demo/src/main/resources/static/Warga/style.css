@@ -399,8 +399,7 @@ main.detail-pengumuman {
 }
 
 .log {
-    margin-left: 40px;
-    margin-top: 0;
+    margin: 40px;
     .card-log {
         background-color: #626F47;
         color: white;
@@ -409,9 +408,13 @@ main.detail-pengumuman {
         display: flex;
         flex-direction: row;
         margin-bottom: 15px;
+        padding-top:2px;
+        img {
+            width: 150px;
+        }
         #isi-log {
             margin-top: 20px;
-            margin-left: 50px;
+            margin-left: 10px;
             display: flex;
             flex-direction: column;
             span {
