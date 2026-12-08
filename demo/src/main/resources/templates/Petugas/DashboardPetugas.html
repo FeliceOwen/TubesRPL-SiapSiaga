@@ -53,25 +53,24 @@
                     Belum ada pengumuman yang diterbitkan.
                 </div>
 
-                <div class="announcement-card" th:each="p : ${daftarPengumuman}" style="margin-bottom: 20px;">
-                    <img class="announcement-img" 
-                         th:src="${p.gambar != null} ? @{'/assets/' + ${p.gambar}} : @{/assets/gunung_meletus.jpg}" 
+                <div class="announcement-card" th:each="pengumuman : ${daftarPengumuman}" style="margin-bottom: 20px;">
+                    <img class="announcement-img"
+                         th:src="${pengumuman.gambar != null} ? @{${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}"
                          alt="gambar-pengumuman"/>
-
                     <div class="announcement-content">
-                        <h3 class="announcement-title" th:text="${p.jenis}">Jenis Bencana</h3>
+                        <h3 class="announcement-title" th:text="${pengumuman.jenis}">Jenis Bencana</h3>
                         <div class="announcement-meta">
-                            <p>Tanggal: <span th:text="${p.tanggal + ' ' + p.jam}"></span></p>
-                            <p>Lokasi: <span th:text="${p.lokasi}"></span></p>
-                            <p>Jenis Bencana: <span th:text="${p.jenis}"></span></p>
+                            <p>Tanggal: <span th:text="${pengumuman.tanggal + ' ' + pengumuman.jam}"></span></p>
+                            <p>Lokasi: <span th:text="${pengumuman.lokasi}"></span></p>
+                            <p>Jenis Bencana: <span th:text="${pengumuman.jenis}"></span></p>
                         </div>
 
                         <div class="announcement-note">
                             <span class="note-title">Catatan Petugas:</span>
-                            <span th:text="${p.catatan}"></span>
+                            <span th:text="${pengumuman.catatan}"></span>
                         </div>
                     </div>
-                    <a th:href="@{/pengumuman/edit/{id}(id=${p.idPengumuman})}" class="btn-edit">Edit</a>
+                    <a th:href="@{/pengumuman/edit/{id}(id=${pengumuman.idPengumuman})}" class="btn-edit">Edit</a>
                 </div>
             </section>
         </main>

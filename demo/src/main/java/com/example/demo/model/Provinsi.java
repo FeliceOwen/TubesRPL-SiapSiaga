@@ -21,6 +21,6 @@ public class Provinsi {
     @Column(length=20)
     private String id_provinsi;
 
-    @Column(nullable = false, length = 50, unique = true)
+    @Column(nullable = false, length = 100, unique = true)
     private String nama_provinsi;
 }
