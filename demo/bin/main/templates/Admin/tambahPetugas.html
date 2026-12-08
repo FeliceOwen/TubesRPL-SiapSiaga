@@ -12,10 +12,7 @@
     <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/tambahPetugas.css}">
 </head>
 
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
 <script>
     document.addEventListener("DOMContentLoaded", async function () {
         const WILAYAH_API = "https://www.emsifa.com/api-wilayah-indonesia/v2";
@@ -23,10 +20,6 @@
         const kot = document.getElementById("kotaLokasiKerja");
 
         try {
-<<<<<<< Updated upstream
-=======
-            kot.disabled = true;
->>>>>>> Stashed changes
 
             // Ambil seluruh provinsi
             const resProvinsi = await fetch(WILAYAH_API + "/provinces.json");
@@ -67,10 +60,6 @@
                 kot.appendChild(option);
             });
 
-<<<<<<< Updated upstream
-=======
-            kot.disabled = false;
->>>>>>> Stashed changes
 
         } catch (err) {
             console.error("Gagal memuat Kabupaten/Kota:", err);
@@ -79,10 +68,7 @@
     });
 </script>
 
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
 <body>
 
     <header>
@@ -123,31 +109,17 @@
                 </div>
 
                 <div class="form-group">
-<<<<<<< Updated upstream
                     <label for="kotaLokasiKerja">Kota</label>
 
                     <select id="kotaLokasiKerja" name="kota_kerja" class="form-control" required>
                         <option value="">Pilih Kota</option>
                     </select>
                 </div>
-=======
-    <label for="kotaLokasiKerja">Kota</label>
-    <select id="kotaLokasiKerja" name="kota_kerja" class="form-control" required disabled>
-        <option value="">Pilih Kota</option>
-    </select>
-</div>
->>>>>>> Stashed changes
 
         </div>
 
-<<<<<<< Updated upstream
         <div class="form-group">
             <label for="password">Password</label>
-=======
-                    <input type="password" id="password" name="password" class="form-control"
-                        placeholder="Masukkan Password" minlength="8" maxlength="10" required>
-                </div>
->>>>>>> Stashed changes
 
             <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan Password"
                 minlength="8" maxlength="10" required>

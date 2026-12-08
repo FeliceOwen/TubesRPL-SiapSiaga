@@ -52,7 +52,7 @@ nav {
 .hidden {
     display: none !important;
 }
-p.empty {
+.empty {
     font-style: italic;
     color: grey;
 }

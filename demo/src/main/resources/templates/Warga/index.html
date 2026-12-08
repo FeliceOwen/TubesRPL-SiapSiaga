@@ -47,6 +47,9 @@
                     <h1>Pengumuman</h1>
                     <span>Gulir ke bawah untuk lihat seluruh pengumuman</span>
                 </div>
+                <p class="empty" th:if="${daftarPengumumanAktif== null or #lists.isEmpty(daftarPengumumanAktif)}">
+                    Belum ada pengumuman.
+                </p>
                 <div class="card" th:each="pengumuman : ${daftarPengumumanAktif}">
                     <div class="teks-pengumuman">
                         <h2 th:text="${pengumuman.jenis}">Jenis</h2>
@@ -58,9 +61,6 @@
                     </div>
                    <img class="gambar-pengumuman" th:src="@{${pengumuman.gambar}!=null} ? @{${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
                 </div>
-                <p class="empty" th:if="${pengumuman == null or #lists.isEmpty(pengumuman)}">
-                    Belum ada pengumuman.
-                </p>
             </div>
         </main>
          <nav>

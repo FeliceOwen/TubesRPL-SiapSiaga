@@ -73,7 +73,7 @@
                         </div>
                         <div id="action-laporan">
                             <a id="perbarui-laporan" th:href="@{/warga/perbarui/{id}(id=${laporan.id})}"
-                                th:classappend="${laporan.status == 'Menunggu Verifikasi' || laporan.status == 'Terverifikasi / On progress'} ? '' : 'disabled-btn'">Perbarui Laporan</a> 
+                                th:classappend="${laporan.status == 'Menunggu Verifikasi' || laporan.status == 'Terverifikasi / On Progress'} ? '' : 'disabled-btn'">Perbarui Laporan</a> 
                             <a th:data-id="${laporan.id}" 
                                th:data-url="@{/warga/hapuslaporan/{id}(id=${laporan.id})}"
                                th:classappend="${laporan.status == 'Menunggu Verifikasi'} ? 'delete-btn' : 'disabled-btn'">
