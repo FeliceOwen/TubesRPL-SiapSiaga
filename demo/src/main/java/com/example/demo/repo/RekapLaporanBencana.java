@@ -17,6 +17,8 @@ public interface RekapLaporanBencana {
     String getStatus();
 
     String getLokasi();
+    
+    String getSekolah();
 
     LocalDate getTanggal();
 
