@@ -134,18 +134,32 @@ public class WargaController {
             @ModelAttribute LaporanBencana laporan,
             @ModelAttribute WilayahRequest wilayah,
             HttpSession session,
-            RedirectAttributes redirectAtrributes,
+            RedirectAttributes redirectAttributes,
             @RequestParam("id_bencana") String idbencana,
             @RequestParam("fotofile") MultipartFile fileFoto) throws IOException {
 
-        // input NIK sebagai id pelapor
+       // input NIK sebagai id pelapor
         String nik = (String) session.getAttribute("nik");
-        Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
-        if (warga_pelapor == null) {
+        if (nik == null) {
            redirectAttributes.addFlashAttribute("error", "Sesi Anda telah habis. Lakukan login ulang");
            return "redirect:/login";
         } 
+        Optional<Warga> warga_pelapor_opt = wargaRepo.findById(nik);
+        if (warga_pelapor_opt.isEmpty()) {
+            session.invalidate();
+            redirectAttributes.addFlashAttribute("error", "Data akun tidak ditemukan. Lakukan login kembali");
+            return "redirect:/login";
+        }
+        Warga warga_pelapor = warga_pelapor_opt.get();
+
         laporan.setId_warga(warga_pelapor);
+
+        //cek apakah sudah ada laporan dengan bencana sama di kelurahan sama dan belum selesai
+        List<LaporanBencana> cekSama = laporanRepo.cekLaporanSama(wilayah.getId_kel(), idbencana, wilayah.getId_sekolah());
+        if (!cekSama.isEmpty()) {
+            redirectAttributes.addFlashAttribute("warning", "Sudah ada laporan dengan bencana dan wilayah / sekolah sama");
+            return "redirect:/warga/tambah/";
+        }
 
         Provinsi prov = provinsiRepo.findById(wilayah.getId_provinsi()).orElseGet(()
                 -> provinsiRepo.save(new Provinsi(wilayah.getId_provinsi(), wilayah.getNama_provinsi()))
@@ -162,6 +176,31 @@ public class WargaController {
 
         laporan.setId_kel(kel);
 
+         // input id laporan
+        long id_laporan = laporanRepo.count() + 1;
+        laporan.setId_laporan(id_laporan + "");
+
+        //input id bencana
+        Bencana bencana = bencanaRepo.findById(idbencana.trim()).orElse(null);
+        laporan.setId_bencana(bencana);
+
+
+        //input id sekolah
+        if (wilayah.getId_sekolah() != null && !wilayah.getId_sekolah().isBlank()) {
+            Sekolah sekolah = sekolahRepo.findById(wilayah.getId_sekolah()).orElseGet(()
+                    -> sekolahRepo.save(new Sekolah(wilayah.getId_sekolah(), wilayah.getNama_sekolah(), kel))
+            );
+            laporan.setId_sekolah(sekolah);
+        } else {
+            laporan.setId_sekolah(null);
+        }
+        
+        // input status laporan
+        StatusLaporan defaultStatus = statusRepo.findByStatusVerifikasi("Menunggu Verifikasi").orElse(null);
+        laporan.setId_status(defaultStatus);
+
+        
+
         // input file foto
         if (!fileFoto.isEmpty()) {
             Path uploadPath = Paths.get("images/");
@@ -174,27 +213,7 @@ public class WargaController {
             laporan.setFoto("/images/" + nama_foto);
         }
 
-        // input id laporan
-        long id_laporan = laporanRepo.count() + 1;
-        laporan.setId_laporan(id_laporan + "");
-
-        // input status laporan
-        StatusLaporan defaultStatus = statusRepo.findByStatusVerifikasi("Menunggu Verifikasi").orElse(null);
-        laporan.setId_status(defaultStatus);
-
-        //input id bencana
-        Bencana bencana = bencanaRepo.findById(idbencana.trim()).orElse(null);
-        laporan.setId_bencana(bencana);
-
-        //input id sekolah
-        if (wilayah.getId_sekolah() != null && !wilayah.getId_sekolah().isBlank()) {
-            Sekolah sekolah = sekolahRepo.findById(wilayah.getId_sekolah()).orElseGet(()
-                    -> sekolahRepo.save(new Sekolah(wilayah.getId_sekolah(), wilayah.getNama_sekolah(), kel))
-            );
-            laporan.setId_sekolah(sekolah);
-        } else {
-            laporan.setId_sekolah(null);
-        }
+       
 
         laporanRepo.save(laporan);
 

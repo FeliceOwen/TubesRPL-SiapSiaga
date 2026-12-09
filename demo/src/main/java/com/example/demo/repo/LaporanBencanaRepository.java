@@ -40,6 +40,25 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
     """)
     RekapLaporanBencana findLaporanByIdWithLocation(@Param("id_laporan") String id_laporan);
 
+    @Query(value="""
+        SELECT *
+        FROM 
+            laporan_bencana AS laporan
+        WHERE
+            laporan.id_bencana = :id_bencana
+        AND
+            laporan.status_hapus = 0
+        AND
+            laporan.id_status != 'ST4'
+        AND 
+            laporan.id_kel = :id_kel
+        AND 
+            (laporan.id_sekolah = :id_sekolah
+        OR
+            laporan.id_sekolah IS NULL AND :id_sekolah IS NULL) OR (laporan.id_sekolah IS NULL AND :id_sekolah IS NULL)
+    """, nativeQuery=true)
+    List<LaporanBencana> cekLaporanSama(@Param("id_kel")String id_kel, @Param("id_bencana")String id_bencana, @Param("id_sekolah")String id_sekolah);
+
     @Query("""
         SELECT
             laporan.id_laporan AS id,
