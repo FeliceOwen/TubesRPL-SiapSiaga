@@ -239,7 +239,7 @@ public class WargaController {
     }
 
     @PostMapping("tambahperbarui/{id}")
-    public String kirimLaporan(
+    public String perbaruiLaporan(
             Model model,
             @ModelAttribute UpdateBencana update,
             RedirectAttributes redirectAttributes,
@@ -250,7 +250,7 @@ public class WargaController {
         long id_update = updateRepo.count() + 1;
         update.setId_update(id_laporan + "-" + id_update);
 
-       Optional<LaporanBencana> laporanOpt = laporanRepo.findById(id_laporan);
+         Optional<LaporanBencana> laporanOpt = laporanRepo.findById(id_laporan);
         if (laporanOpt.isEmpty()) {
             redirectAttributes.addFlashAttribute("eror", "Laporan tidak ditemukan");
             return "redirect:/laporansaya/";
