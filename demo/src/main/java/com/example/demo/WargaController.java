@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -23,7 +24,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
 
 import com.example.demo.dto.WilayahRequest;
 import com.example.demo.model.Bencana;
@@ -221,9 +221,15 @@ public class WargaController {
     }
 
      @GetMapping("laporansaya/")
-    public String tampilkanLaporan(HttpSession session, Model model) {
-        String id_pelapor = (String) session.getAttribute("nik");
-        model.addAttribute("laporanList", laporanRepo.findLaporanSaya(id_pelapor));
+    public String tampilkanLaporan(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+        // input NIK sebagai id pelapor
+        String nik = (String) session.getAttribute("nik");
+        if (nik == null) {
+           redirectAttributes.addFlashAttribute("error", "Sesi Anda telah habis. Lakukan login ulang");
+           return "redirect:/login";
+        } 
+
+        model.addAttribute("laporanList", laporanRepo.findLaporanSaya(nik));
         Map<String, List<UpdateBencana>> pembaruanMapByLaporan = updateRepo.findAll().stream()
                                                                     .filter(u -> u.getId_laporan() != null && u.getId_laporan().getId_laporan() != null)
                                                       .collect(Collectors.groupingBy(u -> u.getId_laporan().getId_laporan().trim()));
@@ -246,7 +252,7 @@ public class WargaController {
     }
 
     @PostMapping("tambahperbarui/{id}")
-    public String kirimLaporan(
+    public String perbaruiLaporan(
             Model model,
             @ModelAttribute UpdateBencana update,
             RedirectAttributes redirectAttributes,
@@ -257,18 +263,27 @@ public class WargaController {
         long id_update = updateRepo.count() + 1;
         update.setId_update(id_laporan + "-" + id_update);
 
-        LaporanBencana laporan = laporanRepo.findById(id_laporan).orElse(null);
+         Optional<LaporanBencana> laporanOpt = laporanRepo.findById(id_laporan);
+        if (laporanOpt.isEmpty()) {
+            redirectAttributes.addFlashAttribute("eror", "Laporan tidak ditemukan");
+            return "redirect:/laporansaya/";
+        }
+        LaporanBencana laporan = laporanOpt.get();
         update.setId_laporan(laporan);
 
         // input NIK sebagai id pelapor
         String nik = (String) session.getAttribute("nik");
-        Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
-        if (warga_pelapor == null) {
+        if (nik == null) {
            redirectAttributes.addFlashAttribute("error", "Sesi Anda telah habis. Lakukan login ulang");
            return "redirect:/login";
         } 
-        update.setNik(warga_pelapor);
-
+        Optional<Warga> warga_pelapor_opt = wargaRepo.findById(nik);
+        if (warga_pelapor_opt.isEmpty()) {
+            session.invalidate();
+            redirectAttributes.addFlashAttribute("error", "Data akun tidak ditemukan. Lakukan login kembali");
+            return "redirect:/login";
+        }
+        Warga warga_pelapor = warga_pelapor_opt.get();
          // input file foto
         if (!fileFoto.isEmpty()) {
             Path uploadPath = Paths.get("images/");

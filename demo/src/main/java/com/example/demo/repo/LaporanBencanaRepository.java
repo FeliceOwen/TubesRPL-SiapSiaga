@@ -71,12 +71,15 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
                 laporan.id_kel.id_kec.id_kota_kab.nama_kota_kab,', ',
                 laporan.id_kel.id_kec.id_kota_kab.id_provinsi.nama_provinsi
             ) AS lokasi,
+            sekolah.nama_sekolah AS sekolah,
             laporan.tanggalKejadian AS tanggal,
             laporan.jamKejadian AS jam,
             laporan.catatan AS catatan,
             laporan.foto AS gambar
         FROM
             LaporanBencana AS laporan
+        LEFT JOIN
+            laporan.id_sekolah AS sekolah
         WHERE 
             laporan.id_warga.nik = :id_warga
         AND

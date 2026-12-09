@@ -4,10 +4,12 @@ import com.example.demo.model.LaporanBencana;
 import com.example.demo.model.LogPenanganan;
 import com.example.demo.model.Pengumuman;
 import com.example.demo.model.StatusLaporan;
+import com.example.demo.model.UpdateBencana;
 import com.example.demo.repo.LaporanBencanaRepository;
 import com.example.demo.repo.LogPenangananRepository;
 import com.example.demo.repo.Pengumuman.PengumumanRepository;
 import com.example.demo.repo.StatusLaporanRepository;
+import com.example.demo.repo.UpdateRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -42,10 +44,15 @@ public class PetugasController {
     @Autowired
     private StatusLaporanRepository statusRepo;
 
+    @Autowired
+    private UpdateRepository updateRepo;
+
     // 1. Daftar Laporan Warga
     @GetMapping("/laporan-warga")
     public String laporanWarga(Model model) {
-        List<LaporanBencana> daftarLaporan = laporanRepo.findAll();
+        List<LaporanBencana> daftarLaporan = laporanRepo.findAll().stream()
+            .filter(l -> l.getStatusHapus() == 0)
+            .collect(java.util.stream.Collectors.toList());
 
         java.util.Map<String, Integer> prioritasStatus = java.util.Map.of(
                 "ST1", 1, // Menunggu Verifikasi
@@ -84,8 +91,15 @@ public class PetugasController {
         LaporanBencana laporan = laporanRepo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Laporan tidak ditemukan: " + id));
 
+        if (laporan.getStatusHapus() != 0) {
+        return "redirect:/laporan-warga";
+        }
+
         List<LogPenanganan> penanganan = logRepo.findByIdLaporan(id);
+        List<UpdateBencana> daftarUpdate = updateRepo.findByIdLaporan(id);
+
         model.addAttribute("penanganan", penanganan);
+        model.addAttribute("daftarUpdate", daftarUpdate);
         model.addAttribute("laporan", laporan);
         return "Petugas/DetailBencana";
     }
@@ -122,9 +136,10 @@ public class PetugasController {
 
     @PostMapping("/penanganan/simpan/{id}")
     public String simpanLogPenanganan(@PathVariable("id") String id,
-            @RequestParam("totalPersonel") int totalPersonel,
+            @RequestParam("jumlahPersonel") int totalPersonel,
+            @RequestParam("tanggal") LocalDate tanggal,
             @RequestParam("aktivitas") String aktivitas,
-            @RequestParam(value = "foto", required = false) MultipartFile foto,
+            @RequestParam(value = "fotoPenanganan", required = false) MultipartFile foto,
             RedirectAttributes redirectAttributes) throws IOException {
 
         LaporanBencana laporan = laporanRepo.findById(id)
@@ -135,7 +150,7 @@ public class PetugasController {
         log.setId_laporan(laporan);
         log.setJumlah_personel(totalPersonel);
         log.setAktivitas(aktivitas);
-        log.setTanggal_penanganan(LocalDate.now());
+        log.setTanggal_penanganan(tanggal);
 
         if (foto != null && !foto.isEmpty()) {
             Path uploadPath = Paths.get("images/");

@@ -50,7 +50,9 @@
                 <h2>Pengumuman</h2>
 
                 <div class="announcement-card"  th:each="pengumuman : ${daftarPengumuman}">
-                    <img class="announcement-img" th:src="${pengumuman.gambar != null} ? @{'/assets/' + ${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
+                    <img class="announcement-img"
+     th:src="${pengumuman.gambar != null} ? @{${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}"
+     alt="gambar-pengumuman"/>
                     <div class="announcement-content">
                         <h3 class="announcement-title"
                             th:text="${pengumuman.jenis}">

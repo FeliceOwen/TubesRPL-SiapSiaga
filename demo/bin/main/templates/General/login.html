@@ -21,6 +21,10 @@
       <section class="card" aria-labelledby="page-title">
         <h1 class="brand" id="page-title">SiapSiaga</h1>
 
+        <div class="alert alert-success" id="registration-success" role="status" th:if="${registrationSuccess}">
+          <span class="alert-msg" th:text="${registrationSuccess}"></span>
+        </div>
+
         <div
           class="alert alert-error"
           id="login-alert"

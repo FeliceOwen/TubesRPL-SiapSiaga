@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
 
@@ -13,6 +12,63 @@
     <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/tambahPetugas.css}">
 </head>
 
+
+<script>
+    document.addEventListener("DOMContentLoaded", async function () {
+        const WILAYAH_API = "https://www.emsifa.com/api-wilayah-indonesia/v2";
+
+        const kot = document.getElementById("kotaLokasiKerja");
+
+        try {
+
+            // Ambil seluruh provinsi
+            const resProvinsi = await fetch(WILAYAH_API + "/provinces.json");
+            if (!resProvinsi.ok) throw new Error("Gagal mengambil provinsi");
+
+            const jsonProvinsi = await resProvinsi.json();
+
+            // Ambil Kabupaten/Kota dari semua provinsi
+            const hasil = await Promise.all(
+                jsonProvinsi.data.map(async function (provinsi) {
+                    const res = await fetch(
+                        WILAYAH_API + "/regencies/" + provinsi.id + ".json"
+                    );
+
+                    if (!res.ok) throw new Error("Gagal mengambil Kabupaten/Kota");
+
+                    const json = await res.json();
+                    return json.data;
+                })
+            );
+
+            // Ambil hanya wilayah bertipe Kota
+            const semuaKota = hasil.flat().filter(function (wilayah) {
+                return wilayah.name.startsWith("Kota ");
+            });
+
+            // Urutkan berdasarkan nama
+            semuaKota.sort((a, b) => a.name.localeCompare(b.name));
+
+            // Masukkan kota ke dropdown
+            semuaKota.forEach(function (wilayah) {
+                const namaKota = wilayah.name.replace(/^Kota\s+/, "");
+
+                const option = document.createElement("option");
+                option.value = namaKota;
+                option.textContent = namaKota;
+
+                kot.appendChild(option);
+            });
+
+
+        } catch (err) {
+            console.error("Gagal memuat Kabupaten/Kota:", err);
+            kot.innerHTML = '<option value="">Gagal memuat data</option>';
+        }
+    });
+</script>
+
+
 <body>
 
     <header>
@@ -25,9 +81,7 @@
 
             <div class="page-title">
                 <a th:href="@{/admin/import-data}" href="importData.html" class="btn-back">
-                    <img th:src="@{/assets/back-black.png}"
-                        src="../assets/back-black.png"
-                        alt="Kembali">
+                    <img th:src="@{/assets/back-black.png}" src="../assets/back-black.png" alt="Kembali">
                 </a>
                 <h3>Tambah Petugas</h3>
             </div>
@@ -36,77 +90,50 @@
 
         <div class="form-container">
 
-            <form class="petugas-form"
-                th:action="@{/admin/data-petugas/tambah}"
-                method="post">
+            <form class="petugas-form" th:action="@{/admin/data-petugas/tambah}" method="post">
 
-                <img th:src="@{/assets/profile-black.png}" alt="Profile" class="profile-icon">
+                <img th:src="@{/assets/profile-black1.png}" alt="Profile" class="profile-icon">
                 <div class="form-group">
                     <label for="nik">NIK</label>
 
-                    <input type="text"
-                        id="nik"
-                        name="nik"
-                        class="form-control"
-                        placeholder="Masukkan NIK"
-                        required
-                        minlength="16"
-                        maxlength="16"
-                        pattern="[0-9]{16}"
-                        inputmode="numeric"
+                    <input type="text" id="nik" name="nik" class="form-control" placeholder="Masukkan NIK" required
+                        minlength="16" maxlength="16" pattern="[0-9]{16}" inputmode="numeric"
                         title="NIK harus terdiri dari 16 angka">
                 </div>
 
                 <div class="form-group">
                     <label for="namaPetugas">Nama Lengkap</label>
 
-                    <input type="text"
-                        id="namaPetugas"
-                        name="nama_lengkap"
-                        class="form-control"
-                        placeholder="Masukkan Nama Lengkap"
-                        required>
+                    <input type="text" id="namaPetugas" name="nama_lengkap" class="form-control"
+                        placeholder="Masukkan Nama Lengkap" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="kotaLokasiKerja">Kota Saat Ini</label>
+                    <label for="kotaLokasiKerja">Kota</label>
 
-                    <select id="kotaLokasiKerja"
-                            name="kota_kerja"
-                            class="form-control"
-                            required>
-
-                        <option value="" disabled selected>Pilih Kota</option>
-                        <option value="Bandung">Bandung</option>
-                        <option value="Jakarta">Jakarta</option>
-                        <option value="Semarang">Semarang</option>
-                        <option value="Lampung">Lampung</option>
-                        <option value="Bali">Bali</option>
-
+                    <select id="kotaLokasiKerja" name="kota_kerja" class="form-control" required>
+                        <option value="">Pilih Kota</option>
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
+        </div>
 
-                    <input type="password"
-                        id="password"
-                        name="password"
-                        class="form-control"
-                        placeholder="Masukkan Password"
-                        minlength="8"
-                        maxlength="10"
-                        required>
-                </div>
+        <div class="form-group">
+            <label for="password">Password</label>
 
-                <button type="submit" class="btn-submit">
-                    Tambah Petugas
-                </button>
+            <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan Password"
+                minlength="8" maxlength="10" required>
+        </div>
 
-            </form>
+        <button type="submit" class="btn-submit">
+            Tambah Petugas
+        </button>
+
+        </form>
         </div>
 
     </main>
 
 </body>
+
 </html>
