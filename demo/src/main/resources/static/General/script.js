@@ -5,6 +5,7 @@
     var form = null;
     var alertBox = null;
     var alertMessage = null;
+    var registrationSuccess = null;
     var passwordInput = null;
     var passwordToggle = null;
 
@@ -32,6 +33,10 @@
       alertMessage.textContent = "";
     }
 
+    function hideRegistrationSuccess() {
+      if (registrationSuccess) registrationSuccess.hidden = true;
+    }
+
     function initPasswordToggle() {
       passwordToggle.addEventListener("click", function () {
         var isVisible = passwordInput.type === "text";
@@ -53,6 +58,7 @@
     function initFormSubmit() {
       form.addEventListener("submit", function (event) {
         hideAlert();
+        hideRegistrationSuccess();
 
         var nikInput = document.getElementById("nik");
         var nikValid = isValidNik(nikInput.value);
@@ -73,6 +79,7 @@
       form = document.getElementById("login-form");
       alertBox = document.getElementById("login-alert");
       alertMessage = document.getElementById("login-alert-message");
+      registrationSuccess = document.getElementById("registration-success");
       passwordInput = document.getElementById("password");
       passwordToggle = document.getElementById("password-toggle");
 
@@ -82,6 +89,17 @@
       if (serverError) {
         showAlert(serverError, "error");
       }
+
+      if (registrationSuccess) {
+        window.setTimeout(hideRegistrationSuccess, 5000);
+      }
+
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+          hideRegistrationSuccess();
+          setSubmitLoading(false);
+        }
+      });
 
       initPasswordToggle();
       initFormSubmit();
