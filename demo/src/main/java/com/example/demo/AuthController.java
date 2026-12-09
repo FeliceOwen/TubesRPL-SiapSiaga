@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.RegisterRequest;
@@ -111,7 +112,8 @@ public class AuthController {
 	}
 
 	@PostMapping("/register")
-	public String register(@ModelAttribute("registerRequest") RegisterRequest request, Model model) {
+	public String register(@ModelAttribute("registerRequest") RegisterRequest request, Model model,
+			RedirectAttributes redirectAttributes) {
 		String nik = request.getNik() == null ? "" : request.getNik().trim();
 		String nama = request.getNama() == null ? "" : request.getNama().trim();
 		String password = request.getPassword() == null ? "" : request.getPassword();
@@ -142,6 +144,7 @@ public class AuthController {
 		warga.setPassword(password);
 		wargaRepository.save(warga);
 
+		redirectAttributes.addFlashAttribute("registrationSuccess", "Akun berhasil dibuat");
 		return "redirect:/login";
 	}
 
