@@ -7,17 +7,18 @@
         <link rel="stylesheet" th:href="@{/Warga/style.css}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/typography.css}">
     </head>
     <body>
-        <header>
-            <a th:href="@{/warga/laporansaya/}">
-                <img th:src="@{/assets/back-black.png}" value="back">
+        <header class="with-back report-update-header">
+            <a th:href="@{/warga/laporansaya/}" aria-label="Kembali ke laporan saya">
+                <img th:src="@{/assets/back-black.png}" alt="">
             </a>
             <h1>Perbarui Laporan Anda</h1>
         </header>
-        <p>Laporkan kejadian bencana terkini seperti gempa susulan dan kondisi terkini.</p>
         <main>
+            <p class="report-update-description">Laporkan kejadian bencana terkini seperti gempa susulan dan kondisi terkini.</p>
             <div class="card-laporan" th:object="${laporan}">
                 <span id="header-laporan">
                     <p id="jenis-laporan" th:text="*{bencana}">Bencana</p>
@@ -74,7 +75,7 @@
                     <label>Catatan</label>
                     <textarea th:field="*{detail_update}" placeholder="Tambah catatan terbaru di sini" required></textarea>
                 </span>
-                <button type="submit" id="submit-pembaruan">
+                <button type="submit" id="submit-pembaruan" class="report-action">
                     Perbarui Laporan
                 </button>
             </form>
