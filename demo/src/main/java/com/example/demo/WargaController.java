@@ -240,10 +240,7 @@ public class WargaController {
 
     @GetMapping("perbarui/{id}") 
     public String tampilkanPerbarui(Model model, @PathVariable("id") String id_laporan){
-         List<UpdateBencana> pembaruanMapByLaporan = updateRepo.findAll().stream()
-                                                                    .filter(u -> u.getId_laporan() != null
-                                                                    && u.getId_laporan().getId_laporan().trim().equals(id_laporan.trim())).toList();
-       
+        List<UpdateBencana> pembaruanMapByLaporan = updateRepo.findByIdLaporan(id_laporan);
         model.addAttribute("pembaruanMapByLaporan", pembaruanMapByLaporan);                                                                   
         model.addAttribute("perbaruiLaporan", new UpdateBencana());
          //laporan berdasarkan id
