@@ -65,6 +65,11 @@ nav {
     text-align: center;
     cursor: pointer;
 }
+
+button.report-action {
+    font-size: 25px;
+    border-radius: 15px;
+}
 .empty {
     font-style: italic;
     color: grey;
@@ -521,16 +526,6 @@ main.tambah-laporan {
         width: calc(100% - 40px);
         max-width: 500px;
 
-        font-size: 25px;
-        background-color: #626F47;
-        padding: 20px;
-        border-radius: 15px;
-        font-weight: 700;
-
-        box-sizing: border-box;
-        text-align: center;
-        text-decoration: none;
-        color: white;
     }
     div#bencana, div#lokasi {
         span{
@@ -560,6 +555,33 @@ main.tambah-laporan {
 }
 
 /* for perbarui-laporan.html */
+.report-update-header.with-back {
+    align-items: center;
+    gap: 10px;
+    margin: 20px 20px 0;
+
+    a {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    img {
+        display: block;
+        width: 24px;
+    }
+
+    h1 {
+        margin: 0;
+        line-height: 1.2;
+    }
+}
+
+.report-update-description {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
  form.perbarui-laporan {
     background-color: #F5ECD5;
     border-radius: 10px;
@@ -598,19 +620,13 @@ main.tambah-laporan {
         }
     }
 
-    button {
+    #submit-pembaruan {
+        align-self: center;
+        width: auto;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 10px;
         margin-top: 20px;
         margin-bottom: 10px;
-        font-size: 17px;
-        background-color: #626F47;
-        padding: 10px;
-        border-radius: 15px;
-        font-weight: 700;
-        border: none;
-        box-sizing: border-box;
-        text-align: center;
-        text-decoration: none;
-        color: white;
-        
     }
 }
