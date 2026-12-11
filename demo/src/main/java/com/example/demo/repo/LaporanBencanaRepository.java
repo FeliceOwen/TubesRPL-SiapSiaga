@@ -49,7 +49,9 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
         AND
             laporan.status_hapus = 0
         AND
-            laporan.id_status != 'ST4' 
+            (laporan.id_status != 'ST4' 
+        AND   
+            laporan.id_status != 'ST3')
         AND 
             laporan.id_kel = :id_kel
         AND 
