@@ -1,13 +1,13 @@
 package com.example.demo.repo;
 
-import com.example.demo.model.LaporanBencana;
-import com.example.demo.repo.RekapLaporanBencana;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.example.demo.model.LaporanBencana;
 
 @Repository
 public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, String> {
@@ -49,13 +49,13 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
         AND
             laporan.status_hapus = 0
         AND
-            laporan.id_status != 'ST4'
+            laporan.id_status != 'ST4' 
         AND 
             laporan.id_kel = :id_kel
         AND 
             (laporan.id_sekolah = :id_sekolah
         OR
-            laporan.id_sekolah IS NULL AND :id_sekolah IS NULL) OR (laporan.id_sekolah IS NULL AND :id_sekolah IS NULL)
+            laporan.id_sekolah IS NULL AND :id_sekolah IS NULL)
     """, nativeQuery=true)
     List<LaporanBencana> cekLaporanSama(@Param("id_kel")String id_kel, @Param("id_bencana")String id_bencana, @Param("id_sekolah")String id_sekolah);
 
