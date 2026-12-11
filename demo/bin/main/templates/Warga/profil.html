@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Profil | SiapSiaga</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/Warga/profil.css}">
+    </head>
+    <body>
+        <header>SiapSiaga</header>
+        <main>
+            <img src="../assets/profile-black1.png" th:src="@{/assets/profile-black1.png}" alt="Profil">
+            <h1 id="role" th:text="${role}">Warga</h1>
+            <div id="biodata">
+                <div>
+                    <label>NIK</label>
+                    <p th:text="${nik}">NIK Warga</p>
+                </div>
+                <div>
+                    <label>Nama</label>
+                    <p th:text="${nama}">Nama Warga</p>
+                </div>
+            </div>
+            <a id="logout" href="#" th:href="@{/logout}">Logout</a>
+        </main>
+
+         <nav>
+            <a th:href="@{/warga/}">
+                <img th:src=@{/assets/home-black.png} value="dashboard">
+            </a>
+            <a th:href="@{/warga/laporansaya/}">
+                <img th:src=@{/assets/report-black.png} value="laporan">
+            </a>
+            <a th:href="@{/profil}">
+                <img th:src=@{/assets/profile-green.png} value="profil">
+            </a>
+        </nav>
+    </body>
+</html>

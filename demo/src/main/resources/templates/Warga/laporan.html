@@ -4,7 +4,7 @@
         <title>Dashboard SiapSiaga</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" th:href="@{/Warga/style.css?v=99}">
+        <link rel="stylesheet" th:href="@{/Warga/style.css}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -31,6 +31,7 @@
                         Belum ada laporan yang Anda buat.
                     </p>
                     <div class="card-laporan" th:each="laporan : ${laporanList}" th:data-id-status="${laporan.idStatus}">
+
                         <span id="header-laporan">
                             <p id="jenis-laporan" th:text="${laporan.bencana}">Bencana</p>
                             <p id="status-laporan" th:data-status="${laporan.status}" th:text="${laporan.status}">Status</p>

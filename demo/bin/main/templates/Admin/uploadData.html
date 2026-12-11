@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Data SiapSiaga</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/uploadData.css}">
+</head>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const form = document.querySelector(".import-form");
+        const jenisData = document.getElementById("jenisData");
+        const file = document.getElementById("file");
+        const tombolImport = document.querySelector(".btn-import");
+
+        function cekForm() {
+            if (jenisData.value !== "" && file.files.length > 0) {
+                tombolImport.disabled = false;
+            } else {
+                tombolImport.disabled = true;
+            }
+        }
+
+        jenisData.addEventListener("change", cekForm);
+        file.addEventListener("change", cekForm);
+
+        cekForm();
+    });
+</script>
+
+
+<body>
+
+    <header>
+        <h1>SiapSiaga</h1>
+    </header>
+
+    <main>
+
+        <div class="top-bar">
+
+            <div class="page-title">
+                <a th:href="@{/admin/import-data}" href="importData.html" class="btn-back">
+                    <img src="../assets/back-black.png" alt="">
+                </a>
+
+                <h3>Import Data</h3>
+            </div>
+
+        </div>
+
+        <div class="import-container">
+
+            <div class="hasil-import" th:if="${pesan}">
+                <strong th:text="${pesan}">Hasil import</strong>
+                <ul th:if="${daftarGagal != null and !daftarGagal.isEmpty()}">
+                    <li th:each="baris : ${daftarGagal}" th:text="${baris}">Baris gagal</li>
+                </ul>
+            </div>
+
+            <form class="import-form"
+                  th:action="@{/admin/import-data}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="jenisData">Jenis Data</label>
+
+                    <select id="jenisData" name="jenisData" class="form-control" required>
+                        <option value="" disabled selected>Pilih Jenis Data</option>
+                        <option value="Petugas">Petugas</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="file">Upload File</label>
+
+                    <input type="file" id="file" name="file"
+                           class="form-control" accept=".xlsx" required>
+                </div>
+                <p id="note">*Format file yang didukung: .xlsx. Baris pertama berisi nama kolom:
+                    nik (format Text), nama_lengkap, kota_kerja (khusus Petugas), password.</p>
+                <div class="form-actions">
+                    <button type="submit" class="btn-import"> Import Data </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+ 
+</body>
+</html>

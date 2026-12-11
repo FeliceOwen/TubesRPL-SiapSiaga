@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>Perbarui Laporan</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/Warga/style.css}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <a th:href="@{/warga/laporansaya/}">
+                <img th:src="@{/assets/back-black.png}" value="back">
+            </a>
+            <h1>Perbarui Laporan Anda</h1>
+        </header>
+        <p>Laporkan kejadian bencana terkini seperti gempa susulan dan kondisi terkini.</p>
+        <main>
+            <div class="card-laporan" th:object="${laporan}">
+                <span id="header-laporan">
+                    <p id="jenis-laporan" th:text="*{bencana}">Bencana</p>
+                    <p id="status-laporan" th:text="*{status}">Status</p>
+                </span>
+                
+                <span id="lokasi">
+                    <h3>Lokasi</h3>
+                    <p th:text="*{lokasi}">lokasi</p>
+                </span>
+                <span id="tanggal">
+                    <h3>Tanggal</h3>
+                    <p th:text="*{tanggal}">tanggal</p>
+                </span>
+                <span id="jam">
+                    <h3>Jam</h3>
+                    <p th:text="*{jam}">jam</p>
+                </span>
+                <span id="catatan">
+                    <h3>Catatan</h3>
+                    <p th:text="*{catatan}">catatan</p>
+                </span>
+                <div id="pembaruan" 
+                        th:if="${not #lists.isEmpty(pembaruanMapByLaporan)}">
+                    <h3>Pembaruan</h3>
+                    <ul>
+                        <li th:each="pembaruan : ${pembaruanMapByLaporan}">
+                            <p th:text="|${pembaruan.tanggal_update} ${pembaruan.jam_update}|"></p>
+                            <p th:text="${pembaruan.detail_update}"></p>
+                        </li>
+                    </ul>    
+                </div>
+                <div id="foto-kejadian">
+                    <h3>Foto Kejadian</h3>
+                    <img th:src="@{*{gambar}}" alt="gambar-laporan">
+                </div>
+            </div>
+
+            <form class="perbarui-laporan" method="post" th:action="@{/warga/tambahperbarui/{id}(id=${laporan.id})}" th:object="${perbaruiLaporan}" enctype="multipart/form-data">
+                <p>Pembaruan</p>
+                <span id="tanggal">
+                    <label>Tanggal Kejadian</label>
+                    <input type="date"  th:field="*{tanggal_update}" required>
+                </span>
+                <span id="waktu">
+                    <label>Waktu Kejadian</label>
+                    <input type="time" th:field="*{jam_update}" required>
+                </span>
+                <span id="foto">
+                    <label>Foto</label>
+                    <input type="file" accept="image/jpeg, image/png" name="fotofile" required>
+                </span>
+                <span id="catatan">
+                    <label>Catatan</label>
+                    <textarea th:field="*{detail_update}" placeholder="Tambah catatan terbaru di sini" required></textarea>
+                </span>
+                <button type="submit" id="submit-pembaruan">
+                    Perbarui Laporan
+                </button>
+            </form>
+        </main>
+    </body>
+</html>
