@@ -2,7 +2,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', system-ui;
 }
 
 body {
@@ -70,7 +70,7 @@ main {
 
 .report-title {
     font-size: 1.6rem;
-    font-weight: 800;
+    font-weight: 700;
     color: #626F47;
     margin-bottom: 15px;
     padding-right: 150px;

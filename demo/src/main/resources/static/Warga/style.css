@@ -3,7 +3,7 @@ header.judul-aplikasi {
     color: #F5ECD5;
     margin : 0;
     padding : 10px;            
-    font-weight: bold;
+    font-weight: 700;
     font-size: 40px;
     position: sticky;
 }
@@ -18,13 +18,20 @@ header.with-back {
     h1 {
         margin: 0;
         margin-left: 10px;
-        font-weight: bold;
+        font-weight: 700;
         font-size: 25px;
     }
 }
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', system-ui;
     margin : 0;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
 main {
@@ -62,9 +69,14 @@ nav {
     border-radius: 10px;
     background: #626F47;
     color: white;
-    font-weight: bold;
+    font-weight: 700;
     text-align: center;
     cursor: pointer;
+}
+
+button.report-action {
+    font-size: 25px;
+    border-radius: 15px;
 }
 .empty {
     font-style: italic;
@@ -73,7 +85,7 @@ nav {
 
 /* for index.html */
 h1 {
-    font-weight: bold;
+    font-weight: 700;
     font-size: 25px;
     margin: 0;
     margin-bottom:5px;
@@ -108,7 +120,7 @@ h1 {
         background-color: #626F47;
         border-radius: 10px;
         color :#F5ECD5;
-        font-weight: bold;
+        font-weight: 700;
     }
 }
 .pengumuman {
@@ -128,16 +140,16 @@ h1 {
             font-size: 10px;
             padding: 10px;
             h2 {
-                font-weight: bold;
+                font-weight: 700;
                 margin: 0;
                 margin-bottom: 10px;
             }
             span#catatan {
-                font-weight: bold;
+                font-weight: 700;
                 color : red;
             }
             a {
-                font-weight: bold;
+                font-weight: 700;
                 background-color: #626F47;
                 color : white;
                 border-radius: 10px;
@@ -189,7 +201,7 @@ h1 {
 
         p:nth-child(1) {
             color: #626F47;
-            font-weight: bold;
+            font-weight: 700;
             font-size: 25px;
             margin : 0;
         }
@@ -274,7 +286,7 @@ h1 {
         }
 
         a#perbarui-laporan {
-            font-weight: bold;
+            font-weight: 700;
             background-color: #626F47;
             color: white;
             border-radius: 10px;
@@ -333,7 +345,7 @@ h1 {
             padding: 10px;
             margin: 10px;
             color: white;
-            font-weight: bold;
+            font-weight: 700;
         }
         a:nth-child(1) {
             background-color: gray;
@@ -476,7 +488,7 @@ main.detail-pengumuman {
             padding: 10px;
             margin: 10px;
             color: white;
-            font-weight: bold;
+            font-weight: 700;
         }
         a:nth-child(1) {
             background-color: gray;
@@ -522,16 +534,6 @@ main.tambah-laporan {
         width: calc(100% - 40px);
         max-width: 500px;
 
-        font-size: 25px;
-        background-color: #626F47;
-        padding: 20px;
-        border-radius: 15px;
-        font-weight: bold;
-
-        box-sizing: border-box;
-        text-align: center;
-        text-decoration: none;
-        color: white;
     }
     div#bencana, div#lokasi {
         span{
@@ -561,6 +563,33 @@ main.tambah-laporan {
 }
 
 /* for perbarui-laporan.html */
+.report-update-header.with-back {
+    align-items: center;
+    gap: 10px;
+    margin: 20px 20px 0;
+
+    a {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    img {
+        display: block;
+        width: 24px;
+    }
+
+    h1 {
+        margin: 0;
+        line-height: 1.2;
+    }
+}
+
+.report-update-description {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
  form.perbarui-laporan {
     background-color: #F5ECD5;
     border-radius: 10px;
@@ -576,7 +605,7 @@ main.tambah-laporan {
     p:nth-child(1) {
         margin: 10px 0;
         color: #626F47;
-        font-weight: bold;
+        font-weight: 700;
         font-size: 20px;
     }
 
@@ -590,7 +619,7 @@ main.tambah-laporan {
             height : 70px;
         }
         label {
-            font-weight: bold;
+            font-weight: 700;
         }
     }
     span#foto  {
@@ -599,19 +628,13 @@ main.tambah-laporan {
         }
     }
 
-    button {
+    #submit-pembaruan {
+        align-self: center;
+        width: auto;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 10px;
         margin-top: 20px;
         margin-bottom: 10px;
-        font-size: 17px;
-        background-color: #626F47;
-        padding: 10px;
-        border-radius: 15px;
-        font-weight: bold;
-        border: none;
-        box-sizing: border-box;
-        text-align: center;
-        text-decoration: none;
-        color: white;
-        
     }
 }
