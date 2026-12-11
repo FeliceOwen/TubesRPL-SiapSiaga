@@ -36,7 +36,6 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Inter', system-ui;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--color-text);

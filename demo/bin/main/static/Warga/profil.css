@@ -1,5 +1,5 @@
 body {
-    font-family: 'Inter', system-ui;
+    font-family: 'Inter', sans-serif;
     margin: 0;
     min-height: 100vh;
     display: flex;
@@ -11,7 +11,7 @@ header {
     color: #F5ECD5;
     margin: 0;
     padding: 10px;
-    font-weight: 700;
+    font-weight: bold;
     font-size: 40px;
     position: sticky;
     top: 0;
@@ -37,7 +37,7 @@ main > img {
 #role {
     margin: 0 0 25px;
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 800;
     color: #626F47;
 }
 
@@ -57,7 +57,7 @@ main > img {
 #biodata label {
     display: block;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: bold;
     color: #F5ECD5;
     margin-bottom: 2px;
 }
@@ -76,7 +76,7 @@ main > img {
     background-color: #F5ECD5;
     color: #626F47;
     border: 2px solid #626F47;
-    font-weight: 700;
+    font-weight: bold;
     font-size: 16px;
     text-decoration: none;
 }

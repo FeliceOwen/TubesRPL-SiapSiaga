@@ -2,7 +2,7 @@
 box-sizing: border-box;
 margin: 0;
 padding: 0;
-font-family: 'Inter', system-ui;
+font-family: 'Inter', sans-serif;
 }
 
 body {
@@ -21,7 +21,7 @@ width: 100%;
 background-color: #626F47;
 color: #F5ECD5;
 padding: 16px 28px;
-font-weight: 700;
+font-weight: bold;
 font-size: 26px;
 }
 
@@ -76,7 +76,7 @@ min-height: 170px;
 
 .report-title {
 font-size: 1.6rem;
-font-weight: 700;
+font-weight: 800;
 color: #626F47;
 margin-bottom: 15px;
 padding-right: 150px;

@@ -23,15 +23,7 @@ header.with-back {
     }
 }
 body {
-    font-family: 'Inter', system-ui;
     margin : 0;
-}
-
-button,
-input,
-select,
-textarea {
-    font-family: inherit;
 }
 
 main {
