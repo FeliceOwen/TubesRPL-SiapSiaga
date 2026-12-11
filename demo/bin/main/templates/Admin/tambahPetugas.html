@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Petugas SiapSiaga</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/typography.css}">
+    <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/tambahPetugas.css}">
+</head>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", async function () {
+        const WILAYAH_API = "https://www.emsifa.com/api-wilayah-indonesia/v2";
+
+        const kot = document.getElementById("kotaLokasiKerja");
+
+        try {
+
+            // Ambil seluruh provinsi
+            const resProvinsi = await fetch(WILAYAH_API + "/provinces.json");
+            if (!resProvinsi.ok) throw new Error("Gagal mengambil provinsi");
+
+            const jsonProvinsi = await resProvinsi.json();
+
+            // Ambil Kabupaten/Kota dari semua provinsi
+            const hasil = await Promise.all(
+                jsonProvinsi.data.map(async function (provinsi) {
+                    const res = await fetch(
+                        WILAYAH_API + "/regencies/" + provinsi.id + ".json"
+                    );
+
+                    if (!res.ok) throw new Error("Gagal mengambil Kabupaten/Kota");
+
+                    const json = await res.json();
+                    return json.data;
+                })
+            );
+
+            // Ambil hanya wilayah bertipe Kota
+            const semuaKota = hasil.flat().filter(function (wilayah) {
+                return wilayah.name.startsWith("Kota ");
+            });
+
+            // Urutkan berdasarkan nama
+            semuaKota.sort((a, b) => a.name.localeCompare(b.name));
+
+            // Masukkan kota ke dropdown
+            semuaKota.forEach(function (wilayah) {
+                const namaKota = wilayah.name.replace(/^Kota\s+/, "");
+
+                const option = document.createElement("option");
+                option.value = namaKota;
+                option.textContent = namaKota;
+
+                kot.appendChild(option);
+            });
+
+
+        } catch (err) {
+            console.error("Gagal memuat Kabupaten/Kota:", err);
+            kot.innerHTML = '<option value="">Gagal memuat data</option>';
+        }
+    });
+</script>
+
+
+<body>
+
+    <header>
+        <h1>SiapSiaga</h1>
+    </header>
+
+    <main>
+
+        <div class="top-bar">
+
+            <div class="page-title">
+                <a th:href="@{/admin/import-data}" href="importData.html" class="btn-back">
+                    <img th:src="@{/assets/back-black.png}" src="../assets/back-black.png" alt="Kembali">
+                </a>
+                <h3>Tambah Petugas</h3>
+            </div>
+
+        </div>
+
+        <div class="form-container">
+
+            <form class="petugas-form" th:action="@{/admin/data-petugas/tambah}" method="post">
+
+                <img th:src="@{/assets/profile-black1.png}" alt="Profile" class="profile-icon">
+                <div class="form-group">
+                    <label for="nik">NIK</label>
+
+                    <input type="text" id="nik" name="nik" class="form-control" placeholder="Masukkan NIK" required
+                        minlength="16" maxlength="16" pattern="[0-9]{16}" inputmode="numeric"
+                        title="NIK harus terdiri dari 16 angka">
+                </div>
+
+                <div class="form-group">
+                    <label for="namaPetugas">Nama Lengkap</label>
+
+                    <input type="text" id="namaPetugas" name="nama_lengkap" class="form-control"
+                        placeholder="Masukkan Nama Lengkap" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kotaLokasiKerja">Kota</label>
+
+                    <select id="kotaLokasiKerja" name="kota_kerja" class="form-control" required>
+                        <option value="">Pilih Kota</option>
+                    </select>
+                </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan Password"
+                minlength="8" maxlength="10" required>
+        </div>
+
+        <button type="submit" class="btn-submit">
+            Tambah Petugas
+        </button>
+
+        </form>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

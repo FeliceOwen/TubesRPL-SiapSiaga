@@ -1,0 +1,95 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #626F47;
+    color: #F5ECD5;
+    margin: 0;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 40px;
+    position: sticky;
+    top: 0;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px 90px;
+}
+
+main > img {
+    width: 220px;
+    max-width: 100%;
+    height: 110px;
+    object-fit: cover;
+    margin-bottom: 25px;
+}
+
+#role {
+    margin: 0 0 25px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #626F47;
+}
+
+#biodata {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+    background-color: #626F47;
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+}
+
+#biodata label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #F5ECD5;
+    margin-bottom: 2px;
+}
+
+#biodata p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+#logout {
+    margin-top: 25px;
+    padding: 10px 40px;
+    border-radius: 10px;
+    background-color: #F5ECD5;
+    color: #626F47;
+    border: 2px solid #626F47;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+nav {
+    background-color: #F5ECD5;
+    display: flex;
+    justify-content: space-evenly;
+    position: fixed;
+    align-items: center;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    height: 60px;
+}

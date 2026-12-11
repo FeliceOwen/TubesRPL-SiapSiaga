@@ -2,7 +2,6 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Inter', sans-serif;
 }
 
 body {
@@ -132,7 +131,7 @@ main {
 
 .form-control:read-only {
     background-color: #e9e9e9;
-    cursor: not-allowed;
+    cursor: pointer;
 }
 
 select.form-control {

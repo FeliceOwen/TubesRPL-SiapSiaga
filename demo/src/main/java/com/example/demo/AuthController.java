@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.RegisterRequest;
@@ -75,13 +76,13 @@ public class AuthController {
 			passwordDb = admin.getPassword();
 		} else {
 			Petugas petugas = petugasRepository.findById(nik).orElse(null);
-			if (petugas != null) {
+			if (petugas != null && !petugas.isStatusHapus()) {
 				role = ROLE_PETUGAS;
 				nama = petugas.getNama_lengkap();
 				passwordDb = petugas.getPassword();
 			} else {
 				Warga warga = wargaRepository.findById(nik).orElse(null);
-				if (warga != null) {
+				if (warga != null && !warga.isStatusHapus()) {
 					role = ROLE_WARGA;
 					nama = warga.getNama_lengkap();
 					passwordDb = warga.getPassword();
@@ -111,7 +112,8 @@ public class AuthController {
 	}
 
 	@PostMapping("/register")
-	public String register(@ModelAttribute("registerRequest") RegisterRequest request, Model model) {
+	public String register(@ModelAttribute("registerRequest") RegisterRequest request, Model model,
+			RedirectAttributes redirectAttributes) {
 		String nik = request.getNik() == null ? "" : request.getNik().trim();
 		String nama = request.getNama() == null ? "" : request.getNama().trim();
 		String password = request.getPassword() == null ? "" : request.getPassword();
@@ -142,6 +144,7 @@ public class AuthController {
 		warga.setPassword(password);
 		wargaRepository.save(warga);
 
+		redirectAttributes.addFlashAttribute("registrationSuccess", "Akun berhasil dibuat");
 		return "redirect:/login";
 	}
 

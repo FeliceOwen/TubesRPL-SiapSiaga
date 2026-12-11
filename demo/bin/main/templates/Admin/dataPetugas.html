@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Petugas SiapSiaga</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/typography.css}">
+    <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/dataPetugas.css}">
+</head>
+
+<body>
+
+    <header>
+        <h1>SiapSiaga</h1>
+    </header>
+
+    <main>
+
+        <div class="top-bar">
+
+            <div class="page-title">
+                <a th:href="@{/admin/import-data}" href="importData.html" class="btn-back">
+                    <img src="../assets/back-black.png" alt="">
+                </a>
+
+                <h3>Data Petugas</h3>
+            </div>
+
+            <a th:href="@{/admin/data-petugas/tambah}"
+               href="tambahPetugas.html"
+               class="btn-add">
+                Tambah Petugas
+            </a>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="petugas-table">
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Petugas</th>
+                        <th>NIK</th>
+                        <th>Kota Kerja</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    <tr th:each="petugas, iterStat : ${daftarPetugas}">
+                        <td th:text="${iterStat.count}">1</td>
+
+                        <td th:text="${petugas.nama_lengkap}">Andi Pratama</td>
+
+                        <td th:text="${petugas.nik}">1234061006000002</td>
+                        <td th:text="${petugas.kota_kerja}">Bandung</td>
+
+                        <td>
+                            <a th:href="@{/admin/data-petugas/edit/{nik}(nik=${petugas.nik})}"
+                            class="btn-edit"
+                            title="Edit Petugas">
+                                <img src="../assets/edit_icon.png" alt="Edit">
+                            </a>
+                        </td> 
+
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -4,142 +4,21 @@
         <title>Perbarui Laporan</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/Warga/style.css}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-        <style>
-            body {
-                margin: 20px;
-                font-family: 'Inter', sans-serif;
-                header {
-                    display: flex;
-                    a {
-                        margin-top: 5px;
-                    }
-                    h1 {
-                        margin: 0;
-                        margin-left: 10px;
-                        font-weight: bold;
-                        font-size: 25px;
-                    }
-                }
-                .card-laporan {
-                    h3, p {
-                        margin: 0;
-                    }
-                    background-color: #F5ECD5;
-                    border-radius: 10px;
-                    padding: 10px;
-                    margin-top : 20px;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 5px;
-                    font-size: 10px;
-                    #header-laporan {
-                        margin: 0;
-                        display: flex;
-                        flex-direction: row;
-                        justify-content: space-between;
-                        align-items: center;
-                        p:nth-child(1) {
-                            margin: 0;
-                            color: #626F47;
-                            font-weight: bold;
-                            font-size: 20px;
-                        }
-                    }
-                    span#header-laporan ~ span {
-                        display: flex;
-                        align-items: center;
-                        h3 {
-                            margin: 0;
-                            width: 35px;
-                            margin-right: 60px;
-                        }
-                    }
-                    .log-pembaruan {
-                        display: flex;
-                        align-items: center;
-                        p:nth-child(1) {
-                            width: 100px;
-                            margin: 0;
-                        }
-                    }     
-                    img {
-                        width: 300px;
-                        margin: 0;
-                        object-fit: cover;
-                        border-radius: 0 10px 10px 0;
-                        overflow: hidden;
-                    }          
-                }
-                form {
-                    background-color: #F5ECD5;
-                    border-radius: 10px;
-                    padding: 10px;
-                    padding-top: 1px;
-                    box-sizing: border-box;
-                    display: flex;
-                    flex-direction: column;
-                    width: 100%;
-                    margin-top: 20px;
-                    font-size: 10px;
-
-                    p:nth-child(1) {
-                        margin: 10px 0;
-                        color: #626F47;
-                        font-weight: bold;
-                        font-size: 20px;
-                    }
-
-                    span{
-                        display: flex;
-                        margin-bottom: 10px;
-                        justify-content: space-between;
-                        textarea {
-                            width: 50%;
-                            box-sizing: border-box;
-                            height : 70px;
-                        }
-                        label {
-                            font-weight: bold;
-                        }
-                    }
-                    span#foto  {
-                        input {
-                            margin-left: 110px;
-                        }
-                    }
-
-                    button {
-                        margin-top: 20px;
-                        margin-bottom: 10px;
-                        font-size: 17px;
-                        background-color: #626F47;
-                        padding: 10px;
-                        border-radius: 15px;
-                        font-weight: bold;
-                        border: none;
-
-                        box-sizing: border-box;
-                        text-align: center;
-                        text-decoration: none;
-                        color: white;
-                        
-                    }
-                }
-            }
-        </style>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/typography.css}">
     </head>
     <body>
-        <header>
-            <a th:href="@{/warga/laporansaya/}">
-                <img th:src="@{/assets/back-black.png}" value="back">
+        <header class="with-back report-update-header">
+            <a th:href="@{/warga/laporansaya/}" aria-label="Kembali ke laporan saya">
+                <img th:src="@{/assets/back-black.png}" alt="">
             </a>
             <h1>Perbarui Laporan Anda</h1>
         </header>
-        <p>Laporkan kejadian bencana terkini seperti gempa susulan dan kondisi terkini.</p>
         <main>
+            <p class="report-update-description">Laporkan kejadian bencana terkini seperti gempa susulan dan kondisi terkini.</p>
             <div class="card-laporan" th:object="${laporan}">
                 <span id="header-laporan">
                     <p id="jenis-laporan" th:text="*{bencana}">Bencana</p>
@@ -178,7 +57,7 @@
                 </div>
             </div>
 
-            <form method="post" th:action="@{/warga/tambahperbarui/{id}(id=${laporan.id})}" th:object="${perbaruiLaporan}" enctype="multipart/form-data">
+            <form class="perbarui-laporan" method="post" th:action="@{/warga/tambahperbarui/{id}(id=${laporan.id})}" th:object="${perbaruiLaporan}" enctype="multipart/form-data">
                 <p>Pembaruan</p>
                 <span id="tanggal">
                     <label>Tanggal Kejadian</label>
@@ -196,7 +75,7 @@
                     <label>Catatan</label>
                     <textarea th:field="*{detail_update}" placeholder="Tambah catatan terbaru di sini" required></textarea>
                 </span>
-                <button type="submit" id="submit-pembaruan">
+                <button type="submit" id="submit-pembaruan" class="report-action">
                     Perbarui Laporan
                 </button>
             </form>

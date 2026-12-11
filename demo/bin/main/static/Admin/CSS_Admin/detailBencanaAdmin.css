@@ -1,0 +1,203 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: white;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #626F47;
+    width: 100%;
+    padding: 25px 40px;
+    display: block;
+}
+
+header h1 {
+    color: #F5ECD5;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+main {
+    padding: 20px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.back {
+    margin-bottom: 18px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.back a {
+    text-decoration: none;
+    color: black;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.container {
+    background-color: #F5ECD5;
+    border-radius: 10px;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    position: relative;
+}
+
+/* Bagian kiri */
+.detail {
+    flex: 1;
+}
+
+.judul {
+    color: #626F47;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+.informasi {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    row-gap: 6px;
+    font-size: 13px;
+    color: #626262;
+}
+
+.informasi .label {
+    font-weight: 700;
+}
+
+.foto {
+    margin-top: 18px;
+}
+
+.foto p {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #626262;
+}
+
+.foto img {
+    width: 210px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+.empty-img-box {
+    width: 210px;
+    height: 125px;
+    background-color: #e5dcc5;
+    border: 1px dashed #b5ad96;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #626262;
+    font-size: 13px;
+}
+
+.penanganan {
+    width: 440px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 35px;
+    gap: 15px;
+}
+
+/* Header Log Penanganan + Tombol Tambah */
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 12px;
+}
+
+.log-header h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    color: #000000;
+}
+
+.log {
+    background-color: #626F47;
+    color: white;
+    padding: 18px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    width: 100%;
+}
+
+.log-info {
+    display: grid;
+    grid-template-columns: 135px 1fr;
+    row-gap: 6px;
+}
+
+.log-info .label {
+    font-weight: 700;
+}
+
+.foto-penanganan {
+    margin-top: 14px;
+}
+
+.foto-penanganan p {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.foto-penanganan img {
+    width: 210px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+.empty-img-box-dark {
+    width: 210px;
+    height: 110px;
+    background-color: #54603c;
+    border: 1px dashed #8c9970;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e0e6d3;
+    font-size: 13px;
+}
+
+.status-verifikasi {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    color: #626F47;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 700;
+}

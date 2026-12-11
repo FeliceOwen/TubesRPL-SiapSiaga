@@ -18,7 +18,7 @@ public class KotaKabupaten {
     @Column(length = 20)
     private String id_kota_kab;
 
-    @Column(length = 30)
+    @Column(length = 100)
     private String nama_kota_kab;
 
     @ManyToOne

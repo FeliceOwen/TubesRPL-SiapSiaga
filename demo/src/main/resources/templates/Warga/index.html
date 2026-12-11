@@ -7,7 +7,8 @@
         <link rel="stylesheet" th:href="@{/Warga/style.css}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/typography.css}">
     </head>
     <body>
         <header class="judul-aplikasi">SiapSiaga</header>
@@ -17,7 +18,7 @@
                 <h1>Halo, <span th:text="${name}"></span></h1>
                 <span>Sudah siap lapor bencana?</span>
             </div>
-            <div class="tambah-laporan">
+            <div class="tambah-laporan-btn">
                 <div id="teks-tambah">
                     <h1>Tambah Laporan</h1>
                     <span>Tekan tombol + untuk laporkan bencana</span>
@@ -47,6 +48,9 @@
                     <h1>Pengumuman</h1>
                     <span>Gulir ke bawah untuk lihat seluruh pengumuman</span>
                 </div>
+                <p class="empty" th:if="${daftarPengumumanAktif== null or #lists.isEmpty(daftarPengumumanAktif)}">
+                    Belum ada pengumuman.
+                </p>
                 <div class="card" th:each="pengumuman : ${daftarPengumumanAktif}">
                     <div class="teks-pengumuman">
                         <h2 th:text="${pengumuman.jenis}">Jenis</h2>
@@ -57,6 +61,7 @@
                         <a id="detail-pengumuman" th:href="@{/warga/detailpengumuman/{idLaporan}/{idPengumuman}(idLaporan=${pengumuman.idLaporan}, idPengumuman=${pengumuman.idPengumuman})}">Lihat Detail</a>
                     </div>
                    <img class="gambar-pengumuman" th:src="@{${pengumuman.gambar}!=null} ? @{${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
+                </div>
             </div>
         </main>
          <nav>

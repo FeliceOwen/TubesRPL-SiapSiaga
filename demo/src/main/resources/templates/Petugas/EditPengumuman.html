@@ -7,8 +7,9 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" th:href="@{/Petugas/EditPengumuman.css}">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/typography.css}">
+        <link rel="stylesheet" th:href="@{/Petugas/CSS/EditPengumuman.css}">
 
     </head>
     <body>
@@ -47,13 +48,10 @@
                     <div class="form-group top-aligned">
                         <label>Foto Kejadian</label>
                         <div class="image-preview-container">
-                            <img th:if="${laporan != null and laporan.foto != null and !laporan.foto.isEmpty()}" 
-                                 th:src="@{${laporan.foto}}" 
-                                 alt="Foto Bencana" 
-                                 class="image-preview">
-                            <div th:if="${laporan == null or laporan.foto == null or laporan.foto.isEmpty()}" class="image-placeholder-box">
-                                Tidak ada foto
-                            </div>
+                            <img class="image-preview"
+                                 th:src="${laporan != null and laporan.foto != null and !laporan.foto.isEmpty()} ? @{${laporan.foto}} : @{'/assets/' + ${gambarBencana}}"
+                                 alt="gambar-pengumuman"/>
+                                 
                         </div>
                     </div>
 

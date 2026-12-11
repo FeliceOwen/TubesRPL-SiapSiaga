@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buat Akun | SiapSiaga</title>
+    <meta
+      name="description"
+      content="Buat akun SiapSiaga untuk melaporkan dan memantau bencana di sekitar Anda."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/typography.css}">
+    <link rel="stylesheet" href="style.css" th:href="@{/General/style.css}" />
+  </head>
+  <body class="page">
+    <main class="container">
+      <section class="card" aria-labelledby="page-title">
+        <h1 class="brand" id="page-title">SiapSiaga</h1>
+
+        <div
+          class="alert alert-error"
+          id="register-alert"
+          role="alert"
+          th:attr="data-error=${error}"
+          hidden
+        >
+          <span class="alert-msg" id="register-alert-message"></span>
+        </div>
+
+        <form
+          class="form"
+          id="register-form"
+          action="#"
+          th:action="@{/register}"
+          th:object="${registerRequest}"
+          method="post"
+          novalidate
+        >
+          <div class="field">
+            <label class="label" for="nik">NIK</label>
+            <input
+              class="input"
+              type="text"
+              id="nik"
+              name="nik"
+              th:field="*{nik}"
+              inputmode="numeric"
+              autocomplete="username"
+              maxlength="16"
+              placeholder="Masukkan NIK Anda"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label class="label" for="nama">Nama Lengkap</label>
+            <input
+              class="input"
+              type="text"
+              id="nama"
+              name="nama"
+              th:field="*{nama}"
+              autocomplete="name"
+              maxlength="50"
+              placeholder="Masukkan nama lengkap Anda"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label class="label" for="password">Password</label>
+            <div class="input-wrap">
+              <input
+                class="input input-action"
+                type="password"
+                id="password"
+                name="password"
+                th:field="*{password}"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="10"
+                placeholder="Masukkan password Anda"
+                required
+              />
+              <button
+                type="button"
+                class="toggle"
+                id="password-toggle"
+                aria-label="Tampilkan password"
+                aria-pressed="false"
+                aria-controls="password"
+              ></button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary submit" type="submit">Buat Akun</button>
+        </form>
+
+        <p class="alt">
+          Sudah memiliki akun?
+          <a class="alt-link" href="login.html" th:href="@{/login}">Masuk</a>
+        </p>
+      </section>
+    </main>
+    <script src="script.js" th:src="@{/General/script.js}"></script>
+  </body>
+</html>

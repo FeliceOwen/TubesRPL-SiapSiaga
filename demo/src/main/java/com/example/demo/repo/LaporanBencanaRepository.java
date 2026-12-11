@@ -1,13 +1,13 @@
 package com.example.demo.repo;
 
-import com.example.demo.model.LaporanBencana;
-import com.example.demo.repo.RekapLaporanBencana;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.example.demo.model.LaporanBencana;
 
 @Repository
 public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, String> {
@@ -73,12 +73,15 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
                 laporan.id_kel.id_kec.id_kota_kab.nama_kota_kab,', ',
                 laporan.id_kel.id_kec.id_kota_kab.id_provinsi.nama_provinsi
             ) AS lokasi,
+            sekolah.nama_sekolah AS sekolah,
             laporan.tanggalKejadian AS tanggal,
             laporan.jamKejadian AS jam,
             laporan.catatan AS catatan,
             laporan.foto AS gambar
         FROM
             LaporanBencana AS laporan
+        LEFT JOIN
+            laporan.id_sekolah AS sekolah
         WHERE 
             laporan.id_warga.nik = :id_warga
         AND

@@ -6,7 +6,8 @@
     <title>Detail Bencana Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/typography.css}">
     <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/detailBencanaAdmin.css}">
 
 </head>
@@ -56,10 +57,10 @@
                 </div>
 
                 <div class="foto">
-                    <p>Foto Kejadian</p>
+
                     <img th:if="${laporan.foto != null}" 
-                         th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
-                         alt="Foto Kejadian">
+                         th:src="@{${laporan.foto}}" alt="gambar-laporan">
+   
                     <div th:if="${laporan.foto == null}" class="empty-img-box">
                         Tidak ada foto
                     </div>

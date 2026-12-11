@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="id" xmln:th="https://www.thymeleaf.org">
+<html lang="id" xmlns="https://www.thymeleaf.org">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dashboard Petugas SiapSiaga</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" th:href="@{/Petugas/style.css}">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/typography.css}">
+        <link rel="stylesheet" th:href="@{/Petugas/CSS/DashboardPetugas.css}">
+
     </head>
     <body>
         <header>
@@ -52,31 +54,24 @@
                     Belum ada pengumuman yang diterbitkan.
                 </div>
 
-                <div class="announcement-card" th:each="p : ${daftarPengumuman}" style="margin-bottom: 20px;">
-                    <img th:if="${p.gambar != null}"
-                        th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(p.gambar)}"
-                        alt="Foto Bencana"
-                        class="announcement-img">
-                    <div th:if="${p.gambar == null}"
-                        class="announcement-img"
-                        style="background-color: #e0d7c3; display: flex; align-items: center; justify-content: center; color: #666; font-size: 0.9rem;">
-                        Tidak ada foto
-                    </div>
-
+                <div class="announcement-card" th:each="pengumuman : ${daftarPengumuman}" style="margin-bottom: 20px;">
+                    <img class="announcement-img"
+                         th:src="${pengumuman.gambar != null} ? @{${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}"
+                         alt="gambar-pengumuman"/>
                     <div class="announcement-content">
-                        <h3 class="announcement-title" th:text="${p.jenis}">Jenis Bencana</h3>
+                        <h3 class="announcement-title" th:text="${pengumuman.jenis}">Jenis Bencana</h3>
                         <div class="announcement-meta">
-                            <p>Tanggal: <span th:text="${p.tanggal + ' ' + p.jam}"></span></p>
-                            <p>Lokasi: <span th:text="${p.lokasi}"></span></p>
-                            <p>Jenis Bencana: <span th:text="${p.jenis}"></span></p>
+                            <p>Tanggal: <span th:text="${pengumuman.tanggal + ' ' + pengumuman.jam}"></span></p>
+                            <p>Lokasi: <span th:text="${pengumuman.lokasi}"></span></p>
+                            <p>Jenis Bencana: <span th:text="${pengumuman.jenis}"></span></p>
                         </div>
 
                         <div class="announcement-note">
                             <span class="note-title">Catatan Petugas:</span>
-                            <span th:text="${p.catatan}"></span>
+                            <span th:text="${pengumuman.catatan}"></span>
                         </div>
                     </div>
-                    <a th:href="@{/pengumuman/edit/{id}(id=${p.idPengumuman})}" class="btn-edit">Edit</a>
+                    <a th:href="@{/pengumuman/edit/{id}(id=${pengumuman.idPengumuman})}" class="btn-edit">Edit</a>
                 </div>
             </section>
         </main>

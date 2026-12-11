@@ -1,0 +1,11 @@
+html {
+    font-family: 'Inter', system-ui;
+    font-weight: 400;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
