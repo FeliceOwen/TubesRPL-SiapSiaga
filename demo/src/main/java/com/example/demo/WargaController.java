@@ -203,6 +203,10 @@ public class WargaController {
 
         // input file foto
         if (!fileFoto.isEmpty()) {
+            if (fileFoto.getSize() > 10L * 1024 * 1024) {
+                redirectAttributes.addFlashAttribute("warning", "Ukuran foto terlalu besar");
+                return "redirect:/warga/tambah/";
+            }
             Path uploadPath = Paths.get("images/");
             if (!Files.exists(uploadPath)) {
                 Files.createDirectories(uploadPath);
