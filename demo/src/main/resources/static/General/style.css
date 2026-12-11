@@ -13,7 +13,6 @@
   --color-accent-hover: #e5a95d;
 
   --color-field: #a4b465;
-  --color-field-focus: #97a85a;
   --color-field-placeholder: rgba(var(--color-primary-rgb), 0.75);
   --color-text: #141414;
   --color-text-muted: #5d5d5d;
@@ -136,14 +135,20 @@ svg {
   opacity: 1;
 }
 
-.input:hover {
-  background-color: var(--color-field-focus);
-}
-
 .input:focus {
   outline: none;
-  background-color: var(--color-field-focus);
   box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.35);
+}
+
+.input:is(:autofill, :-webkit-autofill) {
+  -webkit-text-fill-color: var(--color-text);
+  box-shadow: 0 0 0 100px var(--color-field) inset;
+}
+
+.input:is(:autofill, :-webkit-autofill):focus {
+  box-shadow:
+    0 0 0 100px var(--color-field) inset,
+    0 0 0 3px rgba(var(--color-primary-rgb), 0.35);
 }
 
 .input[aria-invalid="true"] {
