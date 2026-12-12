@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Warga SiapSiaga</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/typography.css}">
-    <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/dataWarga.css}">
+    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Data Warga SiapSiaga</title>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/typography.css}">
+        <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/dataWarga.css}">
+        <script th:src="@{/Admin/JS_Admin/dataWarga.js}" defer></script>
 </head>
 
 <body>
@@ -57,14 +58,9 @@
                             <form th:id="'deleteForm-' + ${warga.nik}"
                                 th:action="@{/admin/data-warga/hapus/{id}(id=${warga.nik})}"
                                 method="post">
-
-                                <button type="button"
-                                        class="btn-edit"
-                                        title="Hapus Warga"
-                                        onclick="openDeleteModal(this.form)">
+                                <button type="button" class="btn-delete" title="Hapus Warga">
                                     <img src="../assets/delete-red.png" alt="Hapus">
                                 </button>
-
                             </form>
                         </td>
                     </tr>
@@ -77,9 +73,9 @@
     </main>
 
     
-    <div class="modal-overlay" id="deleteModal">
+    <div class="popupAll" id="deletePopup">
 
-        <div class="modal-content">
+        <div class="popup-content">
 
             <h2>Konfirmasi Hapus</h2>
 
@@ -88,25 +84,11 @@
                 Data yang dihapus tidak dapat dikembalikan.
             </p>
 
-            <div class="modal-buttons">
-
-                <button type="button"
-                        class="btn-cancel"
-                        onclick="closeDeleteModal()">
-                    Batalkan
-                </button>
-
-                <button type="button"
-                        class="btn-confirm-delete"
-                        onclick="confirmDelete()">
-                    Hapus
-                </button>
-
+            <div class="popup-buttons">
+                <button type="button" class="btn-cancel">Batalkan</button>
+                <button type="button" class="btn-confirm-delete">Hapus</button>
             </div>
-
         </div>
-
     </div>
-    <script th:src="@{/Admin/JS_Admin/dataWarga.js}" defer></script>
 </body>
 </html>

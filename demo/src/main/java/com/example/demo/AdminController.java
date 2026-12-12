@@ -19,11 +19,13 @@ import com.example.demo.model.LaporanBencana;
 import com.example.demo.model.LogPenanganan;
 import com.example.demo.model.Petugas;
 import com.example.demo.model.Warga;
+import com.example.demo.model.UpdateBencana;
 import com.example.demo.repo.LaporanBencanaRepository;
 import com.example.demo.repo.LogPenangananRepository;
 import com.example.demo.repo.PetugasRepository;
 import com.example.demo.repo.RekapLaporanTerverifikasi;
 import com.example.demo.repo.WargaRepository;
+import com.example.demo.repo.UpdateRepository;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -37,6 +39,7 @@ public class AdminController {
     private final PetugasRepository petugasRepository;
     private final LogPenangananRepository logPenangananRepository;
     private final ImportDataService importDataService;
+    private final UpdateRepository updateRepository;
 
     // Constructor untuk menghubungkan Repository
     public AdminController(
@@ -44,13 +47,15 @@ public class AdminController {
             WargaRepository wargaRepository,
             PetugasRepository petugasRepository,
             ImportDataService importDataService,
-            LogPenangananRepository logPenangananRepository) {
+            LogPenangananRepository logPenangananRepository,
+            UpdateRepository updateRepository) {
 
         this.laporanBencanaRepository = laporanBencanaRepository;
         this.wargaRepository = wargaRepository;
         this.petugasRepository = petugasRepository;
         this.importDataService = importDataService;
         this.logPenangananRepository = logPenangananRepository;
+        this.updateRepository = updateRepository;
     }
 
     @GetMapping("/admin/laporan-warga")
@@ -147,10 +152,10 @@ public class AdminController {
         }
 
         // Masukkan log penanganan
-        List<LogPenanganan> penanganan =
-                logPenangananRepository.findByIdLaporan(id);
-
+        List<LogPenanganan> penanganan = logPenangananRepository.findByIdLaporan(id);
+        List<UpdateBencana> daftarUpdate = updateRepository.findByIdLaporan(id);
         model.addAttribute("penanganan", penanganan);
+        model.addAttribute("daftarUpdate", daftarUpdate);
         model.addAttribute("laporan", laporan);
         model.addAttribute("lokasiLengkap", lokasiLengkap);
 

@@ -12,6 +12,7 @@ body {
     flex-direction: column;
 }
 
+/* Header */
 header {
     position: sticky;
     top: 0;
@@ -19,7 +20,6 @@ header {
     background-color: #626F47;
     width: 100%;
     padding: 25px 40px;
-    display: block;
 }
 
 header h1 {
@@ -29,11 +29,12 @@ header h1 {
     letter-spacing: -0.5px;
 }
 
+/* Main */
 main {
     flex: 1;
     padding: 40px;
-    max-width: 1200px;
     padding-bottom: 110px;
+    max-width: 1200px;
     margin: 0 auto;
     width: 100%;
 }
@@ -49,6 +50,7 @@ h2 {
     font-weight: 700;
 }
 
+/* Statistik bencana */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -77,6 +79,16 @@ h2 {
     font-size: 2.2rem;
     font-weight: 700;
     color: #000;
+}
+
+/* Pengumuman */
+#pengumuman {
+    display: flex;
+    flex-direction: column;
+}
+
+#pengumuman .announcement-card {
+    margin-bottom: 20px;
 }
 
 .announcement-card {
@@ -125,6 +137,11 @@ h2 {
     margin-bottom: 2px;
 }
 
+.announcement-note span:not(.note-title) {
+    color: red;
+}
+
+/* Navbar */
 nav.bottom-nav {
     background-color: #F5ECD5;
     border-top: 1px solid #e0d7c3;
@@ -154,17 +171,4 @@ nav.bottom-nav {
     width: 36px;
     height: 36px;
     object-fit: contain;
-}
-
-.announcement-note span:not(.note-title) {
-    color: red;
-}
-
-#pengumuman {
-    display: flex;
-    flex-direction: column;
-}
-
-#pengumuman .announcement-card {
-    margin-bottom: 20px;
 }

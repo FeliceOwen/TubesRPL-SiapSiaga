@@ -28,24 +28,22 @@
         <div class="container">
             <span class="status-verifikasi">Terverifikasi</span>
 
-            <!-- Bagian Kiri -->
-            <section class="detail">
-
-                <h2 class="judul" th:text="${laporan.id_bencana != null ? laporan.id_bencana.nama_bencana : '-'}">-</h2>
-                
-                <div class="informasi">
-                    <div class="label">Jenis Bencana</div>
+            <div class="kolom-kiri">
+                <!-- Bagian Kiri -->
+                <section class="detail">
+                    
+                    <h2 class="judul" th:text="${laporan.id_bencana != null ? laporan.id_bencana.nama_bencana : '-'}">-</h2>
+                    
+                    <div class="informasi">
+                        <div class="label">Jenis Bencana</div>
                     <div th:text="${laporan.id_bencana?.nama_bencana ?: '-'}">-</div>
-
+                    
                     <div class="label">Tanggal Kejadian</div>
                     <div th:text="${laporan.tanggalKejadian != null ? #temporals.format(laporan.tanggalKejadian, 'dd MMMM yyyy') : '-'}">-</div>
 
                     <div class="label">Waktu Kejadian</div>
                     <div th:text="${laporan.jamKejadian != null ? #temporals.format(laporan.jamKejadian, 'HH.mm') : '-'}">-</div>
-
-                    <div style="height: 8px;"></div>
-                    <div style="height: 8px;"></div>
-
+                    
                     <div class="label">Lokasi</div>
                     <div th:text="${lokasiLengkap}">-</div>
                     
@@ -65,9 +63,38 @@
                         Tidak ada foto
                     </div>
                 </div>
-
+                
             </section>
-
+            
+            <section class="update">
+                <div class="log-header">
+                    <h2>Pembaruan</h2>
+                </div>
+                
+                <div th:if="${daftarUpdate == null or daftarUpdate.isEmpty()}" class="log">
+                    Belum ada pembaruan terkait laporan ini.
+                </div>
+                
+                <div th:each="upd : ${daftarUpdate}" class="log">
+                    <div class="log-info">
+                        <div class="label">Tanggal Pembaruan</div>
+                        <div th:text="${upd.tanggal_update != null ? #temporals.format(upd.tanggal_update, 'dd MMMM yyyy') : '-'}">-</div>
+                        
+                        <div class="label">Waktu Pembaruan</div>
+                        <div th:text="${upd.jam_update != null ? #temporals.format(upd.jam_update, 'HH.mm') : '-'}">-</div>
+                        
+                        <div class="label">Catatan / Detail</div>
+                        <div th:text="${upd.detail_update != null and !#strings.isEmpty(upd.detail_update) ? upd.detail_update : '-'}">-</div>
+                    </div>
+                    
+                    <div class="foto-penanganan">
+                        <p>Foto Pembaruan</p>
+                        <img th:src="@{${upd.foto}}" alt="Foto Pembaruan"/>
+                    </div>
+                </div>
+            </section>
+        </div>
+            
             <!-- Bagian Kanan -->
             <section class="penanganan">
                 <div class="log-header">

@@ -5,21 +5,21 @@
 }
 
 body {
-    background-color: #ffffff;
-    color: #333333;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
+    background-color: #ffffff;
+    color: #333333;
 }
 
+/* Header */
 header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #626F47;
     width: 100%;
     padding: 25px 40px;
-    display: block;
+    background-color: #626F47;
 }
 
 header h1 {
@@ -29,46 +29,47 @@ header h1 {
     letter-spacing: -0.5px;
 }
 
+/* Main */
 main {
     flex: 1;
-    padding: 40px;
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    width: 100%;
+    padding: 40px;
 }
 
+/* Bagian atas */
 .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
     gap: 15px;
+    margin-bottom: 10px;
 }
 
 .page-title {
     display: flex;
     align-items: center;
     gap: 10px;
+    color: #000000;
     font-size: 1.5rem;
     font-weight: 700;
-    color: #000000;
 }
 
 .btn-back {
-    color: #000000;
-    text-decoration: none;
     display: flex;
     align-items: center;
+    text-decoration: none;
 }
 
 .btn-add {
-    background-color: #A5B66A;
-    color: #000000;
-    text-decoration: none;
     padding: 10px 18px;
     border-radius: 8px;
+    background-color: #A5B66A;
+    color: #000000;
     font-size: 0.9rem;
     font-weight: 600;
+    text-decoration: none;
     transition: background-color 0.2s;
 }
 
@@ -76,62 +77,53 @@ main {
     background-color: #91A257;
 }
 
+/* tabel data */
 .table-container {
-    background-color: #F5ECD5;
-    border-radius: 12px;
-    padding: 48px 40px;
-    margin-top: 10px;
-    overflow-x: auto;
-    min-height: 255px;
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: 255px;
+    margin-top: 10px;
+    padding: 48px 40px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background-color: #F5ECD5;
 }
 
 .petugas-table {
     width: 85%;
     border-collapse: collapse;
-    text-align: center;
     font-size: 0.85rem;
+    text-align: center;
+}
+
+.petugas-table th,
+.petugas-table td {
+    padding: 10px 12px;
+    border: 1px solid #ffffff;
+    font-weight: 600;
 }
 
 .petugas-table th {
     background-color: #626F47;
     color: #ffffff;
-    font-weight: 600;
-    padding: 10px 12px;
-    border: 1px solid #ffffff;
 }
 
 .petugas-table td {
     background-color: #C9D09A;
     color: #000000;
-    padding: 10px 12px;
-    border: 1px solid #ffffff;
-    font-weight: 600;
 }
 
 .petugas-table th:first-child,
-.petugas-table td:first-child {
-    width: 10%;
-}
-
+.petugas-table td:first-child,
 .petugas-table th:last-child,
 .petugas-table td:last-child {
     width: 10%;
 }
 
 .btn-edit {
-    color: #000000;
-    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
 }
-
-.btn-edit:hover {
-    color: #626F47;
-}
-
-
-       
