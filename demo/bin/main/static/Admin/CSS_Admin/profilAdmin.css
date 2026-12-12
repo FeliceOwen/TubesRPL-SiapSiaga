@@ -12,6 +12,7 @@ body {
     flex-direction: column;
 }
 
+/* Header */
 header {
     position: sticky;
     top: 0;
@@ -19,7 +20,6 @@ header {
     background-color: #626F47;
     width: 100%;
     padding: 25px 40px;
-    display: block;
 }
 
 header h1 {
@@ -29,6 +29,7 @@ header h1 {
     letter-spacing: -0.5px;
 }
 
+/* Profil */
 main {
     flex: 1;
     display: flex;
@@ -79,6 +80,7 @@ main {
     word-break: break-word;
 }
 
+/* Tombol logout */
 #logout {
     margin-top: 25px;
     padding: 10px 40px;
@@ -91,6 +93,7 @@ main {
     text-decoration: none;
 }
 
+/* Navbar */
 nav.bottom-nav {
     background-color: #F5ECD5;
     border-top: 1px solid #e0d7c3;
@@ -98,7 +101,6 @@ nav.bottom-nav {
     display: flex;
     justify-content: space-around;
     align-items: center;
-
     position: fixed;
     bottom: 0;
     left: 0;

@@ -12,6 +12,7 @@ body {
     flex-direction: column;
 }
 
+/* Header */
 header {
     position: sticky;
     top: 0;
@@ -19,7 +20,6 @@ header {
     background-color: #626F47;
     width: 100%;
     padding: 25px 40px;
-    display: block;
 }
 
 header h1 {
@@ -29,6 +29,7 @@ header h1 {
     letter-spacing: -0.5px;
 }
 
+/* Main */
 main {
     flex: 1;
     padding: 40px;
@@ -37,6 +38,7 @@ main {
     width: 100%;
 }
 
+/* Bagian atas */
 .top-bar {
     display: flex;
     justify-content: space-between;
@@ -61,7 +63,7 @@ main {
     align-items: center;
 }
 
-
+/* Tabel data warga */
 .table-container {
     background-color: #F5ECD5;
     border-radius: 12px;
@@ -98,16 +100,14 @@ main {
 }
 
 .warga-table th:first-child,
-.warga-table td:first-child {
-    width: 10%;
-}
-
+.warga-table td:first-child,
 .warga-table th:last-child,
 .warga-table td:last-child {
     width: 10%;
 }
 
-.modal-overlay {
+/* Popup konfirmasi hapus */
+.popupAll {
     display: none;
     position: fixed;
     top: 0;
@@ -120,7 +120,7 @@ main {
     z-index: 999;
 }
 
-.modal-content {
+.popup-content {
     background-color: #ffffff;
     width: 90%;
     max-width: 450px;
@@ -130,29 +130,28 @@ main {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-.modal-content h2 {
+.popup-content h2 {
     font-size: 1.4rem;
     font-weight: 700;
     color: #333333;
     margin-bottom: 18px;
 }
 
-.modal-content p {
+.popup-content p {
     font-size: 0.95rem;
     line-height: 1.6;
     color: #555555;
     margin-bottom: 28px;
 }
 
-/* Tombol Pop-up */
-.modal-buttons {
+.popup-buttons {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 12px;
 }
 
-.modal-buttons button {
+.popup-buttons button {
     padding: 11px 25px;
     border: none;
     border-radius: 7px;
@@ -171,10 +170,10 @@ main {
     color: #ffffff;
 }
 
-.btn-edit {
+/* Tombol hapus pada tabel */
+.btn-delete {
     background: transparent;
     border: none;
-    outline: none;
     padding: 0;
     cursor: pointer;
     display: inline-flex;
@@ -182,12 +181,12 @@ main {
     justify-content: center;
 }
 
-.btn-edit img {
+.btn-delete img {
     width: 20px;
     height: 20px;
     object-fit: contain;
 }
 
-.btn-edit:hover {
+.btn-delete:hover {
     opacity: 0.7;
 }

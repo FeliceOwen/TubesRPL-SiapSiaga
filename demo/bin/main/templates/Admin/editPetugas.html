@@ -1,113 +1,36 @@
 <!DOCTYPE html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Petugas SiapSiaga</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/typography.css}">
-    <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/editPetugas.css}">
-
+    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Edit Petugas SiapSiaga</title>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/typography.css}">
+        <link rel="stylesheet" th:href="@{/Admin/CSS_Admin/editPetugas.css}">
+        <script th:src="@{/Admin/JS_Admin/editPetugas.js}" defer></script>
 </head>
 
+<div class="popupAll" id="savePopup">
 
-<script>
-    document.addEventListener("DOMContentLoaded", async function () {
-        const WILAYAH_API = "https://www.emsifa.com/api-wilayah-indonesia/v2";
-
-        const kot = document.getElementById("kotaLokasiKerja");
-        const kotaSaatIni = kot.dataset.current;
-
-        try {
-
-            // Ambil seluruh provinsi
-            const resProvinsi = await fetch(WILAYAH_API + "/provinces.json");
-            if (!resProvinsi.ok) throw new Error("Gagal mengambil provinsi");
-
-            const jsonProvinsi = await resProvinsi.json();
-
-            // Ambil Kabupaten/Kota dari semua provinsi
-            const hasil = await Promise.all(
-                jsonProvinsi.data.map(async function (provinsi) {
-                    const res = await fetch(
-                        WILAYAH_API + "/regencies/" + provinsi.id + ".json"
-                    );
-
-                    if (!res.ok) throw new Error("Gagal mengambil Kabupaten/Kota");
-
-                    const json = await res.json();
-                    return json.data;
-                })
-            );
-
-            // Ambil kota
-            const semuakot = hasil.flat().filter(function (wilayah) {
-                return wilayah.name.startsWith("Kota ");
-            });
-
-            // Urutkan berdasarkan nama
-            semuakot.sort((a, b) => a.name.localeCompare(b.name));
-
-            const kotaDatabase = kotaSaatIni.replace(/^Kota\s+/i, "").trim();
-
-            // Masukkan ke dropdown
-            semuakot.forEach(function (wilayah) {
-                const namaKota = wilayah.name.replace(/^Kota\s+/, "");
-
-                const option = document.createElement("option");
-                option.value = namaKota;
-                option.textContent = namaKota;
-
-                if (namaKota.toLowerCase() === kotaDatabase.toLowerCase()) {
-                    option.selected = true;
-                }
-
-                kot.appendChild(option);
-            });
-
-            // Pilih kembali kota yang sebelumnya tersimpan
-            kot.value = kotaDatabase;
-
-
-        } catch (err) {
-            console.error("Gagal memuat Kabupaten/Kota:", err);
-            kot.innerHTML = '<option value="">Gagal memuat data</option>';
-        }
-    });
-</script>
-
-<div class="modal-overlay" id="saveModal">
-
-    <div class="modal-content">
-
+    <div class="popup-content">
         <h2>Simpan Perubahan</h2>
-
-        <p>
-            Apakah Anda yakin ingin menyimpan perubahan data petugas ini?
-        </p>
-
-        <div class="modal-buttons">
-            <button type="button" class="btn-cancel" onclick="closeSaveModal()">
-                Batalkan
-            </button>
-
-            <button type="button" class="btn-confirm-save" onclick="confirmSave()">
-                Simpan
-            </button>
+        <p>Apakah Anda yakin ingin menyimpan perubahan data petugas ini?</p>
+        <div class="popup-buttons">
+            <button type="button" class="btn-cancel">Batalkan</button>
+            <button type="button" class="btn-confirm-save">Simpan</button>
         </div>
-
     </div>
 
 </div>
 
 
-<div class="modal-overlay" id="deleteModal">
+<div class="popupAll" id="deletePopup">
 
-    <div class="modal-content">
+    <div class="popup-content">
 
         <h2>Konfirmasi Hapus</h2>
 
@@ -116,21 +39,15 @@
             Data yang dihapus tidak dapat dikembalikan.
         </p>
 
-        <div class="modal-buttons">
-            <button type="button" class="btn-cancel" onclick="closeDeleteModal()">
-                Batalkan
-            </button>
-
-            <button type="button" class="btn-confirm-delete" onclick="confirmDelete()">
-                Hapus
-            </button>
+        <div class="popup-buttons">
+            <button type="button" class="btn-cancel">Batalkan</button>
+            <button type="button" class="btn-confirm-delete">Hapus</button>
         </div>
 
     </div>
 
 </div>
 
-<script th:src="@{/Admin/JS_Admin/editPetugas.js}" defer></script>
 
 <body>
 
@@ -185,13 +102,10 @@
                     </div>
 
                     <div class="form-buttons">
-                        <button type="button" class="btn-delete" onclick="openDeleteModal()">
+                        <button type="button" class="btn-delete">
                             <img th:src="@{/assets/delete_icon.png}" alt="Hapus">
                         </button>
-
-                        <button type="button" class="btn-submit" onclick="openSaveModal()">
-                            Simpan Perubahan
-                        </button>
+                        <button type="button" class="btn-submit">Simpan Perubahan</button>
                     </div>
 
                 </form>
