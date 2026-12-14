@@ -22,10 +22,9 @@ public interface BencanaRepository extends JpaRepository<Bencana, String> {
             ON bencana.id_bencana = laporan.id_bencana
             AND YEAR(laporan.tanggal_kejadian) = :tahun
             AND laporan.status_hapus = 0
-        WHERE
-            (laporan.id_status = 'ST4'
-        OR 
-            laporan.id_status = 'ST3')
+            AND (laporan.id_status = 'ST4'
+            OR 
+                laporan.id_status = 'ST3')
         GROUP BY
             bencana.id_bencana, bencana.nama_bencana
         
