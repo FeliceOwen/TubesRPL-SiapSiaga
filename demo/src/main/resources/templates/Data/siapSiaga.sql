@@ -54,26 +54,26 @@ GO
 
 
 -- --Petugas Ada
--- INSERT INTO petugas (nik, nama_lengkap, kota_kerja, password, status_hapus) VALUES
--- (1234061006000002, 'Andi Pratama', 'Bandung', 'andi1', 0),
--- (4321061006000002, 'Siti Rahmawati', 'Jakarta', 'siti1', 0),
--- (3421061006000002, 'Bagas Ramadhan', 'Surabaya', 'bagas1', 0),
--- (4213061006000002, 'Rizky Maulana', 'Bandung', 'rizky1', 0),
--- (4312061006000002, 'Dinda Permatasari', 'Bogor', 'dinda1', 0),
--- (1432061006000002, 'Fajar Nugroho', 'Malang', 'fajar1', 0);
+INSERT INTO petugas (nik, nama_lengkap, kota_kerja, password, status_hapus) VALUES
+(1234061006000002, 'Andi Pratama', 'Bandung', 'andi1', 0),
+(4321061006000002, 'Siti Rahmawati', 'Jakarta', 'siti1', 0),
+(3421061006000002, 'Bagas Ramadhan', 'Surabaya', 'bagas1', 0),
+(4213061006000002, 'Rizky Maulana', 'Bandung', 'rizky1', 0),
+(4312061006000002, 'Dinda Permatasari', 'Bogor', 'dinda1', 0),
+(1432061006000002, 'Fajar Nugroho', 'Malang', 'fajar1', 0);
 
 -- --Warga ada
--- INSERT INTO warga (nik, nama_lengkap, password, status_hapus) VALUES
--- (1234061006000001, 'Keisya', 'keisya1', 0),
--- (2341061006000001, 'Nona', 'nona1', 0),
--- (3412061006000001, 'Felice', 'felice1', 0),
--- (4321061006000001, 'Clarisa', 'clarisa1', 0),
--- (2143061006000001, 'Natasya', 'natasya1', 0),
--- (3124061006000001, 'Helena', 'helena1', 0);
+INSERT INTO warga (nik, nama_lengkap, password, status_hapus) VALUES
+(1234061006000001, 'Keisya', 'keisya1', 0),
+(2341061006000001, 'Nona', 'nona1', 0),
+(3412061006000001, 'Felice', 'felice1', 0),
+(4321061006000001, 'Clarisa', 'clarisa1', 0),
+(2143061006000001, 'Natasya', 'natasya1', 0),
+(3124061006000001, 'Helena', 'helena1', 0);
 
 -- --Admin Ada
--- INSERT INTO Admin VALUES
--- (1234030101900001, 'Admin', 'admin1');
+INSERT INTO Admin VALUES
+(1234030101900001, 'Admin', 'admin1');
 
 -- --Sekolah Ada
 -- INSERT INTO sekolah (id_sekolah, nama_sekolah, id_kel) VALUES
