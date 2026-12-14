@@ -24,7 +24,7 @@ public interface BencanaRepository extends JpaRepository<Bencana, String> {
             AND laporan.status_hapus = 0
             AND (laporan.id_status = 'ST4'
             OR 
-                laporan.id_status = 'ST3')
+                laporan.id_status = 'ST2')
         GROUP BY
             bencana.id_bencana, bencana.nama_bencana
         
