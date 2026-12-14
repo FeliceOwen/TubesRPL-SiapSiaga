@@ -107,13 +107,17 @@ public class AdminController {
     }
 
     @PostMapping("/admin/data-warga/hapus/{nik}")
-    public String hapusWarga(@PathVariable String nik) {
+    public String hapusWarga(@PathVariable String nik,RedirectAttributes redirect) {
 
         Warga warga = wargaRepository.findById(nik).orElse(null);
 
         if (warga != null) {
             warga.setStatusHapus(true);
             wargaRepository.save(warga);
+            redirect.addFlashAttribute("jenisAksi", "hapus");
+            redirect.addFlashAttribute("role", "Warga");
+
+            return "redirect:/admin/import-berhasil";
         }
 
         return "redirect:/admin/data-warga";
@@ -179,7 +183,8 @@ public class AdminController {
     @PostMapping("/admin/data-petugas/edit/{nik}")
     public String updatePetugas(
             @PathVariable String nik,
-            @ModelAttribute Petugas petugas) {
+            @ModelAttribute Petugas petugas, 
+            RedirectAttributes redirect) {
 
         Petugas dataLama = petugasRepository.findById(nik)
                 .orElseThrow(() ->
@@ -193,22 +198,23 @@ public class AdminController {
 
             dataLama.setKota_kerja(petugas.getKota_kerja());
         }
-
         dataLama.setPassword(petugas.getPassword());
-
         petugasRepository.save(dataLama);
-
-        return "redirect:/admin/data-petugas";
+        redirect.addFlashAttribute("jenisAksi", "edit");
+        return "redirect:/admin/import-berhasil";
     }
 
     @PostMapping("/admin/data-petugas/hapus/{nik}")
-    public String hapusPetugas(@PathVariable String nik) {
+    public String hapusPetugas(@PathVariable String nik,RedirectAttributes redirect) {
 
         Petugas petugas = petugasRepository.findById(nik).orElse(null);
 
         if (petugas != null) {
             petugas.setStatusHapus(true);
             petugasRepository.save(petugas);
+            redirect.addFlashAttribute("jenisAksi", "hapus");
+            redirect.addFlashAttribute("role", "Petugas");
+            return "redirect:/admin/import-berhasil";
         }
 
         return "redirect:/admin/data-petugas";
@@ -220,11 +226,11 @@ public class AdminController {
     }
 
     @PostMapping("/admin/data-petugas/tambah")
-    public String tambahPetugas(@ModelAttribute Petugas petugas) {
+    public String tambahPetugas(@ModelAttribute Petugas petugas, RedirectAttributes redirect) {
 
         petugasRepository.save(petugas);
-
-        return "redirect:/admin/data-petugas";
+        redirect.addFlashAttribute("jenisAksi", "tambah");
+        return "redirect:/admin/import-berhasil";
     }
 
     @GetMapping("/admin/upload-data")
@@ -240,8 +246,8 @@ public class AdminController {
     @GetMapping("/admin/import-berhasil")
     public String importBerhasil(Model model) {
 
-        // jenisData hanya ada tepat setelah import berhasil
-        if (!model.containsAttribute("jenisData")) {
+        // jenisAksi hanya ada tepat setelah import berhasil
+        if (!model.containsAttribute("jenisAksi")) {
             return "redirect:/admin/dashboard";
         }
 
@@ -267,9 +273,9 @@ public class AdminController {
             // Ada data yang masuk: tampilkan halaman berhasil.
             // Kalau tidak ada yang masuk, tetap di halaman upload.
             if (hasil.berhasil() > 0) {
-
-                redirect.addFlashAttribute("jenisData", jenisData);
-
+                redirect.addFlashAttribute("jenisAksi", "import");
+                String role = jenisData.equalsIgnoreCase("petugas") ? "Petugas" : "Admin";
+                redirect.addFlashAttribute("role", role);
                 return "redirect:/admin/import-berhasil";
             }
 

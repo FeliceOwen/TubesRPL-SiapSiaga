@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Import Data Berhasil</title>
+    <title>Berhasil</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,8 +14,46 @@
 </head>
 
 <body>
-    <h1 th:text="|Import Data ${jenisData} Berhasil Dilakukan|">Import Data Berhasil Dilakukan</h1>
-    <a th:href="@{/admin/dashboard}" class="btn-dashboard">Kembali ke Dashboard</a>
+    <!-- import data -->
+    <h1 th:if="${jenisAksi == 'import'}"
+        th:text="|Import Data ${role} Berhasil Dilakukan|">
+        Import Data Berhasil Dilakukan
+    </h1>
+
+    <a th:if="${jenisAksi == 'import'}"
+       th:href="@{/admin/dashboard}"
+       class="btn-dashboard">
+        Kembali ke Dashboard
+    </a>
+
+    <!-- hapus warga -->
+    <h1 th:if="${jenisAksi == 'hapus'}"
+        th:text="|Hapus Data ${role} Berhasil Dilakukan|">
+        Hapus Data Berhasil Dilakukan
+    </h1>
+
+    <a th:if="${jenisAksi == 'hapus' and role == 'Warga'}"
+       th:href="@{/admin/data-warga}"
+       class="btn-dashboard">
+        Kembali ke Data Warga
+    </a>
+
+    <!-- Edit dan tambah petugas-->
+    <h1 th:if="${jenisAksi == 'edit'}">
+        Edit Data Petugas Berhasil Dilakukan
+    </h1>
+
+    <h1 th:if="${jenisAksi == 'tambah'}">
+        Tambah Data Petugas Berhasil Dilakukan
+    </h1>
+
+    <!-- kembali petugas kalau edit,tambah,hapus petugas -->
+    <a th:if="${(jenisAksi == 'hapus' and role == 'Petugas') or jenisAksi == 'edit' or jenisAksi == 'tambah'}"
+       th:href="@{/admin/data-petugas}"
+       class="btn-dashboard">
+        Kembali ke Data Petugas
+    </a>
+
 </body>
 
 </html>
