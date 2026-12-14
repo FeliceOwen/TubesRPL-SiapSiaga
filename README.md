@@ -14,6 +14,10 @@ Lakukan build dengan './gradlew build'
 
 Jalankan aplikasi dengan './gradlew bootRun'
 
+Jalankan SQL Server Management Studio 
+
+Lakukan new query menggunakan SiapSiaga.sql
+
 **Cara melakukan White Box Testing**
 
 Buka TambahLaporanWargaTest.java di TubesRPL-SiapSiaga\demo\src\test\java\com\example\demo\TambahLaporanWargaTest.java
